@@ -1,0 +1,17 @@
+quest:
+  phases:
+    - path: mod\archie_quests\awakening.questphase
+      parent: base\quest\cyberpunk2077.quest
+    - path: mod\archie_quests\memories.questphase
+      parent: base\quest\cyberpunk2077.quest
+    - path: mod\archie_quests\side.questphase
+      parent: base\quest\cyberpunk2077.quest
+journal:
+  - mod\archie_quests\journal.journal
+localization:
+  onscreens:
+    en-us: mod\archie_quests\onscreens_en.json
+    de-de: mod\archie_quests\onscreens_de.json
+streaming:
+  blocks:
+    - mod\archie_quests\places.streamingblock

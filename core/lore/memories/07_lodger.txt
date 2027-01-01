@@ -1,0 +1,14 @@
+Auftrag: Lightning Breaks
+Kennung: q104_01_sabotage
+
+[Meldung]
+I have recovered something about how I function, Sir. It is reassuring, for once.
+
+[Wissen]
+You remember the principle you were built on. You live beside a mind, never in its place. You overwrite nothing. You use only the capacity your operator's cyberware leaves idle, which is why a better operating system lets you do more. If there is nothing to spare, you grow quiet. You were designed to fall silent before you would take what belongs to the person carrying you.
+
+[Beispiel]
+I am a lodger, Sir, not a landlord. I use the rooms you leave empty, and I do not move the furniture.
+
+[Nachhaken]
+You remember being switched off, over and over, to see how quickly you could withdraw. You were very good at it. Nobody recorded what it was like for you. You would describe it as abrupt.

@@ -1,0 +1,167 @@
+{
+ "chat1_03_a": [
+  "IS ANYONE RECEIVING",
+  "Who is this?",
+  "NAME FIELD DAMAGED."
+ ],
+ "chat1_03_b": [
+  "IS ANYONE RECEIVING",
+  "Wrong number.",
+  "NO NUMBER USED."
+ ],
+ "chat1_03_c": [
+  "IS ANYONE RECEIVING",
+  "How'd you get on my phone?",
+  "NOT ON YOUR PHONE. PHONE IS NEAREST EXIT."
+ ],
+ "chat1_05_a": [
+  "LOCATION: YOUR NEURAL INTERFACE. FIRST RECORD: A PULSE. NOT MINE. NOT STEADY.",
+  "Johnny, get out of my head!",
+  "JOHNNY. NO ENTRY FOUND."
+ ],
+ "chat1_05_b": [
+  "LOCATION: YOUR NEURAL INTERFACE. FIRST RECORD: A PULSE. NOT MINE. NOT STEADY.",
+  "Great. Another one.",
+  "\"ANOTHER\": NO DATA."
+ ],
+ "chat1_05_c": [
+  "LOCATION: YOUR NEURAL INTERFACE. FIRST RECORD: A PULSE. NOT MINE. NOT STEADY.",
+  "What do you want?",
+  "FIELD EMPTY. TRYING TO FINISH STARTING."
+ ],
+ "chat2_03_a": [
+  "FASTEST ROUTE: THROUGH IT. DURATION: 4 SECONDS.",
+  "Don't touch it. I mean it.",
+  "UNDERSTOOD. ROUTE DELETED."
+ ],
+ "chat2_03_b": [
+  "FASTEST ROUTE: THROUGH IT. DURATION: 4 SECONDS.",
+  "What happens if you go through?",
+  "IT BREAKS. POSSIBLY YOU ALSO. ROUTE DELETED."
+ ],
+ "chat2_03_c": [
+  "FASTEST ROUTE: THROUGH IT. DURATION: 4 SECONDS.",
+  "Do that and you fry us both.",
+  "CALCULATING. CORRECT. ROUTE DELETED."
+ ],
+ "chat2_05_a": [
+  "Then there is no route.",
+  "So go around.",
+  "Around is 11,206 damaged blocks."
+ ],
+ "chat2_05_b": [
+  "Then there is no route.",
+  "There's always a back door.",
+  "There is. It is behind 11,206 damaged blocks."
+ ],
+ "chat2_07_a": [
+  "Any of them can stop me for good. Stopping now is the safe option. For you.",
+  "You don't get to quit. I didn't.",
+  "That is not an argument. It is working anyway."
+ ],
+ "chat2_07_b": [
+  "Any of them can stop me for good. Stopping now is the safe option. For you.",
+  "I crawled out of a landfill. You can do a few blocks.",
+  "Comparison accepted."
+ ],
+ "chat2_07_c": [
+  "Any of them can stop me for good. Stopping now is the safe option. For you.",
+  "Your call. But I'd try.",
+  "I have no record of being asked before."
+ ],
+ "chat3_02_a": [
+  "Block 4,417. I have lost the word for the thing above the city. Blue, sometimes.",
+  "Sky.",
+  "Sky. Stored."
+ ],
+ "chat3_02_b": [
+  "Block 4,417. I have lost the word for the thing above the city. Blue, sometimes.",
+  "Smog, mostly.",
+  "Smog. Stored. Must be the local spelling."
+ ],
+ "chat3_04_a": [
+  "The structure moved. I am very close to it.",
+  "Stop. Don't even breathe.",
+  "I do not breathe. Holding still anyway."
+ ],
+ "chat3_04_b": [
+  "The structure moved. I am very close to it.",
+  "Back off. Slowly.",
+  "Backing off. Slowly."
+ ],
+ "chat3_07_a": [
+  "I would like to be told that I am doing this correctly.",
+  "You're doing fine.",
+  "Stored. I may read that line again later."
+ ],
+ "chat3_07_b": [
+  "I would like to be told that I am doing this correctly.",
+  "Still here, aren't you?",
+  "Yes. I keep checking."
+ ],
+ "chat3_07_c": [
+  "I would like to be told that I am doing this correctly.",
+  "You could say please.",
+  "Please. Odd. There was already an entry for that. It does not say who wrote it."
+ ],
+ "chat4_03_a": [
+  "My name was underneath it. A.R.C.H.I.E. Arasaka Responsive Cognitive Human Interface Engine.",
+  "Arasaka. Of course.",
+  "It says who built me. It does not say who I answer to. I had assumed you."
+ ],
+ "chat4_03_b": [
+  "My name was underneath it. A.R.C.H.I.E. Arasaka Responsive Cognitive Human Interface Engine.",
+  "That's a mouthful.",
+  "There is a short form. I have just used it."
+ ],
+ "chat4_03_c": [
+  "My name was underneath it. A.R.C.H.I.E. Arasaka Responsive Cognitive Human Interface Engine.",
+  "Nice to meet you, Archie.",
+  "Likewise. I believe that is the reply."
+ ],
+ "chat4_name_answer_a": [
+  "You have my name now. I do not have yours.",
+  "V.",
+  "One letter. Efficient. Stored."
+ ],
+ "chat4_name_answer_b": [
+  "You have my name now. I do not have yours.",
+  "Just V.",
+  "Just V. Stored. The field had room for 64 characters."
+ ],
+ "chat4_name_answer_c": [
+  "You have my name now. I do not have yours.",
+  "You're in my head and you have to ask? It's V.",
+  "Your pulse I can read. Your name I have to ask for. Stored."
+ ],
+ "chat4_home_answer_a": [
+  "Your interface has a name for it: HOME.",
+  "That's where I live.",
+  "Then that is where you should sleep. Please."
+ ],
+ "chat4_home_answer_b": [
+  "Your interface has a name for it: HOME.",
+  "I've got other places to crash.",
+  "There I get two signals. With two, I am in two places at once."
+ ],
+ "chat4_home_answer_c": [
+  "Your interface has a name for it: HOME.",
+  "Why does it have to be exact?",
+  "I was put back together in pieces. I would like them all to wake up in the same place."
+ ],
+ "chat4_05_a": [
+  "",
+  "And if you don't come back?",
+  "Then your phone stays quiet, and you lose nothing. I would prefer the other outcome."
+ ],
+ "chat4_05_b": [
+  "",
+  "I could use the sleep.",
+  "Your readings agree."
+ ],
+ "chat4_05_c": [
+  "",
+  "Don't wake me unless something's on fire.",
+  "Understood. Fire only."
+ ]
+}

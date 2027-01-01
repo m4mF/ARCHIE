@@ -1,0 +1,14 @@
+{
+  "voice": "voices/archie-release2.wav",
+  "effect_preset": "swarm",
+  "effect_intonation": 1.8,
+  "lines": {
+    "Systems ready. Location pinpointed. Megabuilding H10. Home.": "awakening_1.wav",
+    "Ah. So that is my voice.": "awakening_2.wav",
+    "Good day, Sir.": "awakening_3.wav",
+    "Sir?": "awakening_4.wav",
+    "How curious! That word was already there, waiting.": "awakening_5.wav",
+    "And thank you for the smog, Sir. I have kept it.": "awakening_6_smog.wav",
+    "And thank you for the sky, Sir. I have kept it.": "awakening_6_sky.wav"
+  }
+}

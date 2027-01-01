@@ -1,0 +1,1003 @@
+{
+ "//": "Read by completionist.py. route: jobs in this order as far as they are open; free = do as you like until so many gigs of that place are done. costs: like COSTS in job_advice.py, but only a caution (one guide against the others). conversations: answers by their English text, never by position; german: the same answers as the German game words them (lang_de_text.archive), every new answer needs its line there; job = only while that job is open; choose = best first, avoid = never, free = no difference for other jobs. An entry that is only a tag, such as [Shoot Royce], counts whatever is said behind it; avoid wins over choose. harmless: no answer in these jobs matters later, so every unknown one is free as long as nothing else with a story is open.",
+ "route": [
+  {"job": "q000_nomad"},
+  {"job": "q000_street_kid"},
+  {"job": "q000_corpo"},
+  {"job": "q000_tutorial"},
+  {"job": "q001_intro"},
+  {"job": "q001_01_victor"},
+  {"job": "q001_02_dex"},
+  {"job": "q004_braindance"},
+  {"job": "q003_maelstrom"},
+  {"job": "q003_stout"},
+  {"job": "q005_heist"},
+  {"job": "sq018_jackie"},
+  {"job": "sq025_0_pickup"},
+  {"job": "sq025_compensation"},
+  {"job": "mq045_victor_debt"},
+  {"job": "q101_01_firestorm"},
+  {"job": "q105_dollhouse"},
+  {"free": "Watson", "gigs": 4},
+  {"job": "q105_02_jigjig"},
+  {"job": "mq017_streetkid"},
+  {"job": "mq040_biosculpt"},
+  {"free": "Westbrook", "gigs": 3},
+  {"job": "mq006_rollercoaster"},
+  {"job": "q105_03_braindance_studio"},
+  {"job": "q105_04_judys"},
+  {"job": "sq026_01_suicide"},
+  {"free": "Watson", "gigs": 9},
+  {"job": "q103_warhead"},
+  {"job": "mq015_wizardbook"},
+  {"job": "q104_01_sabotage"},
+  {"job": "q104_02_av_chase"},
+  {"job": "mq001_scorpion"},
+  {"free": "Badlands", "gigs": 3},
+  {"job": "sq026_02_maiko"},
+  {"job": "sq025_delamain"},
+  {"job": "sq025c05_scared"},
+  {"job": "sq025c02_sad"},
+  {"job": "sq025c07_suicidal"},
+  {"job": "sq025c01_angry"},
+  {"job": "sq025c04_manic"},
+  {"job": "sq025c06_mean"},
+  {"job": "sq025c03_mean"},
+  {"free": "Heywood", "gigs": 5},
+  {"job": "sq012_lost_girl"},
+  {"job": "sq027_01_basilisk_convoy"},
+  {"job": "sq026_03_pizza"},
+  {"job": "q112_01_old_friend"},
+  {"job": "sq024_city_race"},
+  {"job": "sq024_badlands_race"},
+  {"job": "sq024_santo_domingo_race"},
+  {"job": "sq024_the_big_race"},
+  {"free": "Santo Domingo", "gigs": 5},
+  {"job": "sq026_04_hiromi"},
+  {"job": "q112_02_industrial_park"},
+  {"job": "sq027_02_raffen_shiv_attack"},
+  {"job": "sq029_sobchak_romance"},
+  {"job": "sq030_judy_romance"},
+  {"job": "mq021_guide"},
+  {"free": "Badlands", "gigs": 7},
+  {"job": "q110_01_voodooboys"},
+  {"job": "q110_voodoo"},
+  {"job": "q110_03_cyberspace"},
+  {"job": "sq023_hit_order"},
+  {"job": "sq023_bd_passion"},
+  {"job": "sq023_real_passion"},
+  {"job": "sq025b_delamain_insurgence"},
+  {"free": "City Center", "gigs": 3},
+  {"job": "q112_03_dashi_parade"},
+  {"job": "q112_04_hideout"},
+  {"job": "sq006_dream_on"},
+  {"free": "Westbrook", "gigs": 8},
+  {"job": "q301_crash"},
+  {"job": "q301_finding_myers"},
+  {"job": "q301_q302_rescue_myers"},
+  {"job": "q302_reed"},
+  {"job": "mq301_bomb"},
+  {"free": "Dogtown", "gigs": 3},
+  {"job": "q303_baron"},
+  {"job": "q303_hands"},
+  {"job": "mq303_addict"},
+  {"job": "q303_songbird"},
+  {"job": "mq305_combat_zone_report"},
+  {"free": "Dogtown", "gigs": 6},
+  {"job": "q304_stadium"},
+  {"job": "mq306_dumpster"},
+  {"job": "q304_netrunners"},
+  {"job": "q304_deal"},
+  {"job": "q306_devils_bargain"},
+  {"job": "q306_postcontent"},
+  {"job": "q305_prison_convoy"},
+  {"job": "q305_bunker"},
+  {"job": "q305_border_crossing"},
+  {"job": "q305_reed_epilogue"},
+  {"job": "q305_postcontent"},
+  {"job": "mq304_succession"},
+  {"free": "Dogtown", "gigs": 9},
+  {"job": "sq031_rogue"},
+  {"job": "sq031_smack_my_bitch_up"},
+  {"job": "sq031_cinema"},
+  {"job": "sq011_kerry"},
+  {"job": "sq011_johnny"},
+  {"job": "sq011_concert"},
+  {"free": "Santo Domingo", "gigs": 12},
+  {"job": "sq017_kerry"},
+  {"job": "sq017_01_riot_club"},
+  {"job": "sq017_02_lounge"},
+  {"job": "sq028_kerry_romance"},
+  {"job": "mq028_stalker"},
+  {"job": "mq018_writer"},
+  {"free": "Watson", "gigs": 23},
+  {"free": "Heywood", "gigs": 13},
+  {"free": "Pacifica", "gigs": 2}
+ ],
+ "costs": {
+  "q303_songbird": [
+   "mq301_bomb"
+  ]
+ },
+ "starts": {
+  "mq001_scorpion": "It begins with Mitch, near the Aldecaldo camp.",
+  "mq006_rollercoaster": "It begins at the old roller coaster in Pacifica.",
+  "mq301_bomb": "It begins with Paco in Dogtown."
+ },
+ "notes": {
+  "q112_04_hideout": "Go back for Takemura before you leave.",
+  "mq010_barry": "Visit Andrew's grave before you return to the police.",
+  "q003_maelstrom": "Meet Meredith Stout first, leave the virus on her chip alone, and free Brick on the way out.",
+  "q005_heist": "In the penthouse, take the pistol next to the bed, and later the sword from the vehicle on the roof."
+ },
+ "harmless": [
+  "q000_nomad",
+  "q000_street_kid",
+  "q000_corpo",
+  "q000_tutorial",
+  "q001_intro",
+  "q001_01_victor",
+  "q001_02_dex",
+  "q004_braindance",
+  "q101_resurrection"
+ ],
+ "german": {
+  "Take him home, to his family.": ["Bring ihn nach Hause. Zu seiner Familie."],
+  "Take him to Vik Vektor's clinic.": ["Bring ihn zu Vik Vektors Klinik."],
+  "I just wanna talk.": ["Ich will nur reden!", "Ich will nur reden."],
+  "Yep. All by my lonesome.": ["Ja. Nur ich, ganz allein."],
+  "Don't know him.": ["Kenn ihn nicht."],
+  "You want info. I want a bot. Let's make a deal.": ["Du willst Infos, ich will einen Bot. Wie wär’s mit ’nem Deal?"],
+  "[Take credchip]": ["[Credchip nehmen.]"],
+  "No way. Not happenin'.": ["Niemals, kommt nicht in Frage."],
+  "[Calm Jackie]": ["[Jackie beruhigen.]"],
+  "Jackie, sit down.": ["Jackie, setz dich."],
+  "Really expect me to pay twice?": ["Ich soll echt doppelt zahlen?"],
+  "Fuck Brick. Let's cut a new deal.": ["Scheiß auf Brick. Machen wir ’nen neuen Deal."],
+  "You owe us.": ["Schuldest uns was."],
+  "Dex sent us.": ["Dex schickt uns."],
+  "[Shoot Royce]": ["[Royce erschießen.]"],
+  "[Take down Royce]": ["[Royce überwältigen.]"],
+  "[Draw weapon]": ["[Waffe ziehen.]"],
+  "Prepared to offer us a discount?": ["Bekommen wir wenigstens Rabatt?"],
+  "[Pay with own money]": ["[Mit eigenem Geld zahlen.]"],
+  "Got the scratch ready.": ["Hier ist die Knete."],
+  "Militech's on your trail.": ["Militech ist euch auf den Fersen."],
+  "Careful, got a virus on there.": ["Vorsicht, da ist ein Virus drauf."],
+  "Yeah, maybe.": ["Ja, vielleicht."],
+  "I keep my word.": ["Ich halte mein Wort."],
+  "So what now?": ["Und was jetzt?"],
+  "I visited Andrew's grave.": ["Ich hab Andrews Grab besucht."],
+  "Your friends asked me to drop by.": ["Deine Freunde haben mich geschickt."],
+  "[Sit] I lost someone, too.": ["Ich hab auch jemanden verloren."],
+  "What about your friends on the force?": ["Was ist mit deinen Freunden vom NCPD?"],
+  "How'd Andrew die?": ["Wie ist Andrew gestorben?"],
+  "So Andrew was like a grandpa to you?": ["Also war Andrew eher wie ein Opa für dich?"],
+  "[Put weapon away] Got lucky today.": ["Dein Glückstag."],
+  "[Draw weapon] Don't want anything from you.": ["Von dir will ich nichts."],
+  "[Inscribe Johnny's initials] Let's do something about that.": ["Dann mach ich das."],
+  "The guy who saved my life.": ["„Der Typ, der mir das Leben gerettet hat.“"],
+  "Nah, fucked that up too.": ["Nein, du hast es versaut."],
+  "What do you want from me?": ["Was willst du von mir?"],
+  "OK. But as second chances go, this is your last.": ["Okay, aber mehr als zwei Chancen kriegst du nicht."],
+  "Yeah, I'll call Rogue.": ["Ja, ich rufe Rogue an."],
+  "Clouds declares its independence.": ["Das Clouds wird unabhängig."],
+  "Hiromi has to go.": ["Hiromi muss weg."],
+  "Maiko is taking over Clouds.": ["Maiko übernimmt das Clouds."],
+  "Maiko'll run things as she does now. Only officially so.": ["Maiko führt den Laden weiter wie bisher. Nur offiziell."],
+  "Can't know that for sure.": ["Das weißt du nicht."],
+  "Don't want your eddies.": ["Ich will dein Geld nicht."],
+  "Thanks.": ["Danke."],
+  "OK, fine.": ["Okay."],
+  "Convo's going nowhere.": ["Das bringt doch nichts hier."],
+  "You look like a reasonable man – let's make a deal.": ["Du siehst vernünftig aus – wie wäre es mit einem Deal?"],
+  "You have to isolate the chip's core layers.": ["Ihr müsst die Kernschichten des Chips isolieren."],
+  "Looks like you've got a netrunner problem. I can help.": ["Sieht aus, als hättest du ein Netrunner-Problem. Ich kann helfen."],
+  "Tit for tat – only if you help me.": ["Nicht für umsonst – nur, wenn du mir hilfst."],
+  "You see only Tyger Claws. Got no idea who's behind them.": ["Du siehst bloß die Tyger Claws und nicht, wer dahinter steckt."],
+  "Girl I'm lookin' for is linked to Arasaka.": ["Das Mädel hat ’ne Verbindung zu Arasaka."],
+  "You're higher-up than I thought.": ["Du bist wichtiger, als ich dachte."],
+  "Shobo had an unlucky meeting.": ["Shobo hatte eine unerfreuliche Begegnung."],
+  "One way or another, I'll find out...": ["Ich werd’s so oder so rausfinden."],
+  "I'll pay for info.": ["Ich bezahle dich für Informationen."],
+  "Not telling you shit.": ["Dir sag ich gar nichts."],
+  "Gonna take this to the news.": ["Ich erzähle alles der Presse."],
+  "Wonder what your Tyger Claws bosses would think.": ["Was deine Tyger-Claws-Bosse davon wohl halten würden."],
+  "You look worse than that…": ["Du siehst schlimmer aus ..."],
+  "Could end you with my bare hands.": ["Ich könnte dich mit bloßen Händen kaltmachen."],
+  "I'm not leaving without info.": ["Ich gehe nicht, bevor ich Infos kriege."],
+  "Sorry, done playing nice.": ["Keinen Bock mehr auf die nette Tour."],
+  "Tell me where Evelyn Parker is.": ["Sag mir, wo Evelyn Parker ist."],
+  "She's just upset.": ["Sie ist nur aufgebracht."],
+  "[Punch]": ["[Schlagen.]"],
+  "She loves you, you gonk.": ["Sie hat es aus Liebe getan."],
+  "OK. So where's this hideout?": ["Okay, wo ist dieses Versteck?"],
+  "Fine. Where's this den?": ["Okay. Wo ist sein Versteck?"],
+  "No. Not what we agreed.": ["Nein. Das war nicht abgemacht.", "Nein. So war das nicht abgemacht."],
+  "Leave him alone.": ["Lasst ihn in Ruhe."],
+  "I was just about to leave.": ["Ich wollte sowieso gehen."],
+  "Puppy-Loving Pacifist sounds better.": ["„Kätzchen-liebender Pazifist“ klingt dufte."],
+  "Stone Cold Killer, please.": ["„Eiskalter Killer“, bitte."],
+  "Toss in your sniper rifle.": ["Nur, wenn du dein Gewehr noch drauflegst."],
+  "Nice rifle.": ["Nettes Gewehr."],
+  "That's right, I am.": ["Ganz recht, das will ich."],
+  "Thanks for the new ride.": ["Danke für den neuen Flitzer."],
+  "Give me the cash, but you keep the car.": ["Gib mir das Geld. Das Auto kannst du behalten."],
+  "Nah, you keep the car and the money.": ["Ach, behalte das Auto und das Geld."],
+  "They're my wheels. That's that.": ["Das ist meine Karre, und basta."],
+  "Buy the car off you.": ["Ich kauf dir das Auto ab."],
+  "You can keep the car.": ["Du kannst das Auto behalten."],
+  "Why'd you ask me to help?": ["Warum sollte ich dir helfen?"],
+  "I gotta go.": ["Ich muss los."],
+  "We're chooms, that's why.": ["Weil wir Choombas sind, deshalb."],
+  "Shitty idea, Panam's right.": ["Scheißidee. Panam hat recht."],
+  "\"Forbade\" Panam from doing something?": ["Du hast Panam „verboten“, etwas zu tun?"],
+  "Feel like this fight's been goin' on a while.": ["Dieser Streit zieht sich ziemlich hin."],
+  "OK, I'm in.": ["Okay, bin dabei.", "Okay, ich bin dabei."],
+  "Don't wanna get involved.": ["Da will ich nichts mit zu tun haben."],
+  "Rather not interfere.": ["Ich halt mich besser raus."],
+  "Panam's swayed Cassidy and the others.": ["Panam hat Cassidy und die anderen überredet."],
+  "Plan makes no sense.": ["Der Plan ergibt keinen Sinn."],
+  "Worried about Panam.": ["Ich hab Angst um Panam."],
+  "No \"sides\" here. The good of the clan – that's what counts.": ["Ich bin auf keiner „Seite“. Das Wohl des Clans ist alles, was zählt."],
+  "Know it's important to you.": ["Weil ich weiß, dass es dir wichtig ist."],
+  "Not doing it for free.": ["Ich mach das nicht umsonst."],
+  "Might as well.": ["Okay."],
+  "You can count on me.": ["Du kannst auf mich zählen."],
+  "A pleasant distraction.": ["Eine nette Ablenkung."],
+  "Not about to leave her here alone.": ["Ich lasse sie hier nicht allein."],
+  "'Course.": ["Natürlich."],
+  "'Course I'll stay.": ["Natürlich bleibe ich."],
+  "All right, I'll stay.": ["Na gut, ich bleibe."],
+  "Can't, unfortunately.": ["Geht leider nicht."],
+  "I can't, River, I'm sorry.": ["Geht nicht, River. Tut mir leid."],
+  "[Stand] Let's try Edgewood Farm.": ["Versuchen wir’s mit Edgewood."],
+  "Let's go with Edgewood. Got a strong feelin' about it.": ["Versuchen wir’s mit Edgewood. Hab ein gutes Gefühl dabei."],
+  "I'll take it.": ["Ich nehme ihn an."],
+  "Yeah, I'll do it.": ["Ja, ich mach’s."],
+  "All right, I'm in.": ["Okay, bin dabei."],
+  "I'll do it.": ["Ja, ich mach’s."],
+  "Got too much on my plate right now.": ["Ich habe gerade zu viel zu tun."],
+  "Sorry, got too much on my plate as it is.": ["Tut mir leid, ich hab grad genug zu tun."],
+  "Not right now.": ["Gerade nicht, nein."],
+  "Don't have time.": ["Keine Zeit."],
+  "All right. I'll go with you.": ["Okay, ich komme mit."],
+  "[Get in] So be it, I'll go.": ["Also gut, ich komme mit."],
+  "I'm not going anywhere.": ["Ich gehe nirgendwohin."],
+  "I'm not goin' anywhere.": ["Ich gehe nirgendwohin."],
+  "No thanks, I'm outta here.": ["Nein, danke. Ich bin weg."],
+  "Not about to go anywhere with you.": ["Mit dir gehe ich nirgendwohin."],
+  "Screw this, I'm out.": ["Scheiß drauf, ich bin raus."],
+  "Why the braindance? What do you hope to achieve?": ["Warum der Braindance? Was willst du damit erreichen?"],
+  "Law's got nothing to say about this?": ["Gibt es kein Gesetz, das das verbietet?"],
+  "Who can blame her?": ["Ich kann sie verstehen."],
+  "Gloria should have forgiven you.": ["Gloria hätte dir vergeben sollen."],
+  "What's your part in all this?": ["Welche Rolle spielst du bei alldem?"],
+  "Drop me off at the next corner, will ya?": ["Lasst mich an der nächsten Ecke raus, okay?"],
+  "Yep, still not buyin' it.": ["Ääääähm, ich glaub’s immer noch nicht."],
+  "Still not buyin' it.": ["Ich nehme euch das immer noch nicht ab."],
+  "Whoa. Insane, that's what this is.": ["Wow. Das ist völlig durchgeknallt."],
+  "Where we gonna eat?": ["Wo essen wir?"],
+  "Can we please stop talking about faith?": ["Können wir bitte aufhören, über Gott zu reden?"],
+  "Stay strong, you can do it.": ["Bleib stark, du schaffst das."],
+  "You're a true rebel, a true revolutionary.": ["Du bist ein echter Rebell. Ein Revolutionär."],
+  "This is crazy, don't do it.": ["Das ist verrückt, tu das nicht."],
+  "Got pure intentions, but this isn't the way to act on them.": ["Du hast reine Absichten, aber das ist nicht der richtige Weg."],
+  "Sorry, Claire, but I can't help.": ["Tut mir leid, Claire, ich kann dir nicht helfen."],
+  "Okay, I'll still drive. But only to win.": ["Okay, ich fahre mit dir. Aber nur um zu gewinnen."],
+  "Yeah. Let him go.": ["Ja. Lass ihn gehen."],
+  "Do what you have to do.": ["Tu, was du tun musst."],
+  "Deep breaths. Let's talk.": ["Tief durchatmen. Reden wir."],
+  "Hold it. What's this about a deal?": ["Moment mal. Was war das mit einem Deal?"],
+  "Label screwed all of us.": ["Das Label hat euch alle gefickt."],
+  "It's worse...": ["Es ist schlimmer ..."],
+  "You were right, an affair...": ["Du hattest recht, eine Affäre ..."],
+  "Live to see another day.": ["Du überlebst einen weiteren Tag."],
+  "Made my decision.": ["Meine Entscheidung steht."],
+  "You're right. I'm out.": ["Du hast recht. Mir reicht’s."],
+  "Calling the fixer. No fast moves.": ["Ich ruf den Fixer an. Keine falsche Bewegung."],
+  "Doin' it my way – callin' my fixer. You? Sit tight and shut up.": ["Ich ruf lieber den Fixer an. Rühr dich nicht und halt die Klappe."],
+  "Grab the implant, but let Hasan go.": ["Nimm das Implantat, aber lass Hasan gehen."],
+  "[Shoot Hasan] Sorry it had to end this way.": ["Tut mir leid, dass es so enden musste."],
+  "OK, sending the coordinates.": ["Okay, hier sind die Koordinaten."],
+  "Fine. Deal.": ["Okay. Mir recht."],
+  "Nah, think I'll just finish my \"job.\"": ["Nein, ich erledige einfach meinen „Job“."],
+  "Stay in the car. I'll deal with them.": ["Bleib im Auto. Ich kümmer mich drum."],
+  "Do what he says.": ["Tu, was er sagt."]
+ },
+ "conversations": [
+  {
+   "job": null,
+   "name": "The Heist",
+   "moments": [
+    {
+     "choose": [
+      "Take him home, to his family."
+     ],
+     "avoid": [
+      "Take him to Vik Vektor's clinic."
+     ]
+    }
+   ]
+  },
+  {
+   "job": "q003_maelstrom",
+   "name": "The Pickup",
+   "moments": [
+    {
+     "choose": [
+      "I just wanna talk."
+     ]
+    },
+    {
+     "choose": [
+      "Yep. All by my lonesome."
+     ]
+    },
+    {
+     "choose": [
+      "Don't know him."
+     ]
+    },
+    {
+     "choose": [
+      "You want info. I want a bot. Let's make a deal."
+     ]
+    },
+    {
+     "choose": [
+      "[Take credchip]"
+     ],
+     "avoid": [
+      "No way. Not happenin'."
+     ]
+    },
+    {
+     "choose": [
+      "[Calm Jackie]",
+      "Jackie, sit down."
+     ]
+    },
+    {
+     "free": [
+      "Really expect me to pay twice?",
+      "Fuck Brick. Let's cut a new deal."
+     ]
+    },
+    {
+     "free": [
+      "You owe us.",
+      "Dex sent us."
+     ]
+    },
+    {
+     "choose": [
+      "[Shoot Royce]",
+      "[Take down Royce]",
+      "[Draw weapon]",
+      "Prepared to offer us a discount?"
+     ],
+     "avoid": [
+      "[Pay with own money]",
+      "Got the scratch ready.",
+      "Militech's on your trail.",
+      "Careful, got a virus on there."
+     ]
+    },
+    {
+     "choose": [
+      "Yeah, maybe."
+     ]
+    },
+    {
+     "choose": [
+      "I keep my word."
+     ]
+    }
+   ]
+  },
+  {
+   "job": "q003_stout",
+   "name": "Venus in Furs",
+   "moments": [
+    {
+     "choose": [
+      "So what now?"
+     ]
+    }
+   ]
+  },
+  {
+   "job": "mq010_barry",
+   "name": "Happy Together",
+   "moments": [
+    {
+     "choose": [
+      "I visited Andrew's grave."
+     ]
+    },
+    {
+     "choose": [
+      "I just wanna talk."
+     ]
+    },
+    {
+     "choose": [
+      "Your friends asked me to drop by."
+     ]
+    },
+    {
+     "choose": [
+      "[Sit] I lost someone, too."
+     ]
+    },
+    {
+     "choose": [
+      "What about your friends on the force?"
+     ]
+    },
+    {
+     "choose": [
+      "How'd Andrew die?"
+     ]
+    },
+    {
+     "choose": [
+      "So Andrew was like a grandpa to you?"
+     ]
+    }
+   ]
+  },
+  {
+   "job": "sq031_rogue",
+   "name": "Chippin' In",
+   "moments": [
+    {
+     "choose": [
+      "[Put weapon away] Got lucky today."
+     ],
+     "avoid": [
+      "[Draw weapon] Don't want anything from you."
+     ]
+    },
+    {
+     "choose": [
+      "[Inscribe Johnny's initials] Let's do something about that."
+     ]
+    },
+    {
+     "choose": [
+      "The guy who saved my life."
+     ]
+    },
+    {
+     "choose": [
+      "Nah, fucked that up too."
+     ]
+    },
+    {
+     "choose": [
+      "What do you want from me?"
+     ]
+    },
+    {
+     "choose": [
+      "OK. But as second chances go, this is your last."
+     ]
+    },
+    {
+     "choose": [
+      "Yeah, I'll call Rogue."
+     ]
+    }
+   ]
+  },
+  {
+   "job": "sq026_04_hiromi",
+   "name": "Pisces",
+   "moments": [
+    {
+     "choose": [
+      "Clouds declares its independence."
+     ],
+     "avoid": [
+      "Hiromi has to go.",
+      "Maiko is taking over Clouds.",
+      "Maiko'll run things as she does now. Only officially so."
+     ]
+    },
+    {
+     "choose": [
+      "Can't know that for sure."
+     ]
+    },
+    {
+     "choose": [
+      "Don't want your eddies."
+     ],
+     "avoid": [
+      "Thanks."
+     ]
+    }
+   ]
+  },
+  {
+   "job": "q110_voodoo",
+   "name": "I Walk the Line",
+   "moments": [
+    {
+     "free": [
+      "OK, fine.",
+      "Convo's going nowhere."
+     ]
+    }
+   ]
+  },
+  {
+   "job": "q105_dollhouse",
+   "name": "Automatic Love",
+   "moments": [
+    {
+     "choose": [
+      "You look like a reasonable man – let's make a deal.",
+      "You have to isolate the chip's core layers.",
+      "Looks like you've got a netrunner problem. I can help.",
+      "Tit for tat – only if you help me.",
+      "You see only Tyger Claws. Got no idea who's behind them.",
+      "Girl I'm lookin' for is linked to Arasaka.",
+      "You're higher-up than I thought.",
+      "Shobo had an unlucky meeting.",
+      "One way or another, I'll find out...",
+      "I'll pay for info."
+     ],
+     "avoid": [
+      "Not telling you shit.",
+      "Gonna take this to the news.",
+      "Wonder what your Tyger Claws bosses would think.",
+      "You look worse than that…",
+      "Could end you with my bare hands.",
+      "I'm not leaving without info.",
+      "Sorry, done playing nice."
+     ]
+    }
+   ]
+  },
+  {
+   "job": "q105_02_jigjig",
+   "name": "The Space in Between",
+   "moments": [
+    {
+     "choose": [
+      "Tell me where Evelyn Parker is.",
+      "She's just upset."
+     ],
+     "avoid": [
+      "[Punch]"
+     ]
+    }
+   ]
+  },
+  {
+   "job": "mq040_biosculpt",
+   "name": "Raymond Chandler Evening",
+   "moments": [
+    {
+     "choose": [
+      "She loves you, you gonk."
+     ]
+    }
+   ]
+  },
+  {
+   "job": "q103_warhead",
+   "name": "Ghost Town",
+   "moments": [
+    {
+     "choose": [
+      "OK. So where's this hideout?",
+      "Fine. Where's this den?"
+     ],
+     "avoid": [
+      "No. Not what we agreed."
+     ]
+    }
+   ]
+  },
+  {
+   "job": "mq005_alley",
+   "name": "Only Pain",
+   "moments": [
+    {
+     "choose": [
+      "Leave him alone."
+     ],
+     "avoid": [
+      "I was just about to leave."
+     ]
+    }
+   ]
+  },
+  {
+   "job": "mq007_smartgun",
+   "name": "Machine Gun",
+   "moments": [
+    {
+     "choose": [
+      "Puppy-Loving Pacifist sounds better."
+     ],
+     "avoid": [
+      "Stone Cold Killer, please."
+     ]
+    }
+   ]
+  },
+  {
+   "job": "mq025_03_arroyo",
+   "name": "Beat on the Brat: Arroyo",
+   "moments": [
+    {
+     "choose": [
+      "Toss in your sniper rifle.",
+      "Nice rifle.",
+      "That's right, I am."
+     ]
+    }
+   ]
+  },
+  {
+   "job": "mq025_05_glen",
+   "name": "Beat on the Brat: The Glen",
+   "moments": [
+    {
+     "choose": [
+      "Thanks for the new ride."
+     ],
+     "avoid": [
+      "Give me the cash, but you keep the car.",
+      "Nah, you keep the car and the money."
+     ]
+    }
+   ]
+  },
+  {
+   "job": "mq042_nomad",
+   "name": "These Boots Are Made for Walkin'",
+   "moments": [
+    {
+     "choose": [
+      "They're my wheels. That's that.",
+      "Buy the car off you."
+     ],
+     "avoid": [
+      "You can keep the car."
+     ]
+    }
+   ]
+  },
+  {
+   "job": "mq001_scorpion",
+   "name": "I'll Fly Away",
+   "moments": [
+    {
+     "choose": [
+      "Why'd you ask me to help?"
+     ],
+     "avoid": [
+      "I gotta go."
+     ]
+    }
+   ]
+  },
+  {
+   "job": "sq004_riders_on_the_storm",
+   "name": "Riders on the Storm",
+   "moments": [
+    {
+     "choose": [
+      "We're chooms, that's why."
+     ]
+    },
+    {
+     "choose": [
+      "Shitty idea, Panam's right."
+     ]
+    }
+   ]
+  },
+  {
+   "job": "sq027_01_basilisk_convoy",
+   "name": "With a Little Help from My Friends",
+   "moments": [
+    {
+     "choose": [
+      "\"Forbade\" Panam from doing something?",
+      "Feel like this fight's been goin' on a while."
+     ]
+    },
+    {
+     "choose": [
+      "OK, I'm in."
+     ],
+     "avoid": [
+      "Don't wanna get involved."
+     ]
+    },
+    {
+     "choose": [
+      "Rather not interfere."
+     ],
+     "avoid": [
+      "Panam's swayed Cassidy and the others.",
+      "Plan makes no sense.",
+      "Worried about Panam.",
+      "No \"sides\" here. The good of the clan – that's what counts."
+     ]
+    },
+    {
+     "choose": [
+      "Know it's important to you."
+     ],
+     "avoid": [
+      "Not doing it for free."
+     ]
+    }
+   ]
+  },
+  {
+   "job": "q112_02_industrial_park",
+   "name": "Gimme Danger",
+   "moments": [
+    {
+     "choose": [
+      "Might as well."
+     ]
+    }
+   ]
+  },
+  {
+   "job": "sq026_03_pizza",
+   "name": "Talkin' 'bout a Revolution",
+   "moments": [
+    {
+     "choose": [
+      "You can count on me."
+     ]
+    }
+   ]
+  },
+  {
+   "job": "sq030_judy_romance",
+   "name": "Pyramid Song",
+   "moments": [
+    {
+     "avoid": [
+      "A pleasant distraction."
+     ]
+    },
+    {
+     "choose": [
+      "Not about to leave her here alone."
+     ]
+    }
+   ]
+  },
+  {
+   "job": "sq021_sick_dreams",
+   "name": "The Hunt",
+   "moments": [
+    {
+     "choose": [
+      "'Course.",
+      "'Course I'll stay.",
+      "All right, I'll stay."
+     ],
+     "avoid": [
+      "Can't, unfortunately.",
+      "I can't, River, I'm sorry."
+     ]
+    },
+    {
+     "choose": [
+      "[Stand] Let's try Edgewood Farm.",
+      "Let's go with Edgewood. Got a strong feelin' about it."
+     ]
+    }
+   ]
+  },
+  {
+   "job": "sq023_hit_order",
+   "name": "Sinnerman",
+   "moments": [
+    {
+     "choose": [
+      "I'll take it.",
+      "Yeah, I'll do it.",
+      "All right, I'm in.",
+      "I'll do it."
+     ],
+     "avoid": [
+      "Got too much on my plate right now.",
+      "Sorry, got too much on my plate as it is.",
+      "Not right now.",
+      "Don't have time."
+     ]
+    },
+    {
+     "choose": [
+      "All right. I'll go with you.",
+      "[Get in] So be it, I'll go."
+     ],
+     "avoid": [
+      "I'm not going anywhere.",
+      "I'm not goin' anywhere.",
+      "No thanks, I'm outta here.",
+      "Not about to go anywhere with you.",
+      "Screw this, I'm out."
+     ]
+    }
+   ]
+  },
+  {
+   "job": "sq023_bd_passion",
+   "name": "There Is A Light That Never Goes Out",
+   "moments": [
+    {
+     "choose": [
+      "Why the braindance? What do you hope to achieve?",
+      "Law's got nothing to say about this?",
+      "Who can blame her?",
+      "Gloria should have forgiven you.",
+      "What's your part in all this?"
+     ],
+     "avoid": [
+      "Drop me off at the next corner, will ya?",
+      "Yep, still not buyin' it.",
+      "Still not buyin' it.",
+      "Whoa. Insane, that's what this is.",
+      "Where we gonna eat?",
+      "Can we please stop talking about faith?"
+     ]
+    }
+   ]
+  },
+  {
+   "job": "sq023_real_passion",
+   "name": "They Won't Go When I Go",
+   "moments": [
+    {
+     "choose": [
+      "Stay strong, you can do it.",
+      "You're a true rebel, a true revolutionary."
+     ],
+     "avoid": [
+      "This is crazy, don't do it.",
+      "Got pure intentions, but this isn't the way to act on them."
+     ]
+    }
+   ]
+  },
+  {
+   "job": "sq024_santo_domingo_race",
+   "name": "The Beast in Me: Santo Domingo",
+   "moments": [
+    {
+     "choose": [
+      "Sorry, Claire, but I can't help.",
+      "Okay, I'll still drive. But only to win."
+     ]
+    }
+   ]
+  },
+  {
+   "job": "sq024_the_big_race",
+   "name": "The Beast in Me: The Big Race",
+   "moments": [
+    {
+     "choose": [
+      "Yeah. Let him go."
+     ],
+     "avoid": [
+      "Do what you have to do."
+     ]
+    }
+   ]
+  },
+  {
+   "job": "sq017_01_riot_club",
+   "name": "I Don't Wanna Hear It",
+   "moments": [
+    {
+     "choose": [
+      "Deep breaths. Let's talk."
+     ]
+    },
+    {
+     "choose": [
+      "Hold it. What's this about a deal?"
+     ]
+    },
+    {
+     "choose": [
+      "Label screwed all of us."
+     ]
+    }
+   ]
+  },
+  {
+   "job": "mq019_paparazzi",
+   "name": "Violence",
+   "moments": [
+    {
+     "choose": [
+      "It's worse..."
+     ],
+     "avoid": [
+      "You were right, an affair..."
+     ]
+    }
+   ]
+  },
+  {
+   "job": "q302_reed",
+   "name": "Lucretia My Reflection",
+   "moments": [
+    {
+     "choose": [
+      "Live to see another day."
+     ]
+    },
+    {
+     "avoid": [
+      "Made my decision.",
+      "You're right. I'm out."
+     ]
+    }
+   ]
+  },
+  {
+   "job": "sts_ep1_04",
+   "name": "Prototype in the Scraper",
+   "moments": [
+    {
+     "choose": [
+      "Calling the fixer. No fast moves.",
+      "Doin' it my way – callin' my fixer. You? Sit tight and shut up.",
+      "Grab the implant, but let Hasan go."
+     ],
+     "avoid": [
+      "[Shoot Hasan] Sorry it had to end this way.",
+      "OK, sending the coordinates."
+     ]
+    }
+   ]
+  },
+  {
+   "job": "sts_ep1_08",
+   "name": "Spy in the Jungle",
+   "moments": [
+    {
+     "choose": [
+      "Fine. Deal."
+     ],
+     "avoid": [
+      "Nah, think I'll just finish my \"job.\""
+     ]
+    }
+   ]
+  },
+  {
+   "job": "sts_ep1_07",
+   "name": "Roads to Redemption",
+   "moments": [
+    {
+     "choose": [
+      "Stay in the car. I'll deal with them."
+     ],
+     "avoid": [
+      "Do what he says."
+     ]
+    }
+   ]
+  }
+ ]
+}

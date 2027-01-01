@@ -1,0 +1,13 @@
+__pycache__/
+.venv/
+dist/
+logs/
+backup/
+save-copies/
+Mod-Downloads/
+voices-test/
+effects-test/
+config.json
+config.json.bak
+installed-*.json
+core/Archie_*.zip

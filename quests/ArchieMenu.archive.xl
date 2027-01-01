@@ -1,0 +1,4 @@
+localization:
+  onscreens:
+    en-us: mod\archie_menu\menu_en.json
+    de-de: mod\archie_menu\menu_de.json

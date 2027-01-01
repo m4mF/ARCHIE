@@ -1,0 +1,377 @@
+{
+ "note": "Which fixer hands out a gig or fixer reward. Checked by name against the lists below; the journal ID prefix alone is wrong for five gigs (three by Rogue, Getting Warmer, For My Son).",
+ "sources": [
+  "https://gameriv.com/cyberpunk-2077-all-gigs/",
+  "https://sirusgaming.com/cyberpunk-2077-gigs-guide/",
+  "https://cyberpunk2077.wiki.fextralife.com/Gigs",
+  "https://cyberpunk2077.wiki.fextralife.com/Mr.+Hands"
+ ],
+ "fixers": [
+  "Regina Jones",
+  "Wakako Okada",
+  "Sebastian \"Padre\" Ibarra",
+  "Dino Dinovic",
+  "Muamar \"El Capitan\" Reyes",
+  "Dakota Smith",
+  "Mr. Hands",
+  "Rogue Amendiares"
+ ],
+ "gigs": {
+  "sts_bls_ina_03": {
+   "name": "Gig: Flying Drugs",
+   "fixer": "Dakota Smith"
+  },
+  "sts_bls_ina_06": {
+   "name": "Gig: No Fixers",
+   "fixer": "Dakota Smith"
+  },
+  "sts_bls_ina_09": {
+   "name": "Gig: MIA",
+   "fixer": "Dakota Smith"
+  },
+  "sts_bls_ina_11": {
+   "name": "Gig: Sparring Partner",
+   "fixer": "Dakota Smith"
+  },
+  "sts_bls_ina_04": {
+   "name": "Gig: Radar Love",
+   "fixer": "Dakota Smith"
+  },
+  "sts_bls_ina_05": {
+   "name": "Gig: Goodbye, Night City",
+   "fixer": "Dakota Smith"
+  },
+  "sts_bls_ina_02": {
+   "name": "Gig: Big Pete's Got Big Problems",
+   "fixer": "Dakota Smith"
+  },
+  "sts_bls_ina_07": {
+   "name": "Gig: Dancing on a Minefield",
+   "fixer": "Dakota Smith"
+  },
+  "sts_bls_ina_08": {
+   "name": "Gig: Trevor's Last Ride",
+   "fixer": "Dakota Smith"
+  },
+  "badlands_reward": {
+   "name": "Every Grain of Sand",
+   "fixer": "Dakota Smith"
+  },
+  "sts_cct_cpz_01": {
+   "name": "Gig: Serial Suicide",
+   "fixer": "Dino Dinovic"
+  },
+  "sts_cct_dtn_05": {
+   "name": "Gig: The Frolics of Councilwoman Cole",
+   "fixer": "Dino Dinovic"
+  },
+  "sts_cct_dtn_04": {
+   "name": "Gig: Guinea Pigs",
+   "fixer": "Dino Dinovic"
+  },
+  "sts_cct_dtn_03": {
+   "name": "Gig: A Lack of Empathy",
+   "fixer": "Dino Dinovic"
+  },
+  "sts_cct_dtn_02": {
+   "name": "Gig: An Inconvenient Killer",
+   "fixer": "Dino Dinovic"
+  },
+  "city_center_reward": {
+   "name": "Gas Gas Gas",
+   "fixer": "Dino Dinovic"
+  },
+  "sts_hey_gle_03": {
+   "name": "Gig: Psychofan",
+   "fixer": "Sebastian \"Padre\" Ibarra"
+  },
+  "sts_hey_gle_06": {
+   "name": "Gig: Life's Work",
+   "fixer": "Sebastian \"Padre\" Ibarra"
+  },
+  "sts_hey_gle_05": {
+   "name": "Gig: Going Up or Down?",
+   "fixer": "Sebastian \"Padre\" Ibarra"
+  },
+  "sts_hey_gle_04": {
+   "name": "Gig: Fifth Column",
+   "fixer": "Sebastian \"Padre\" Ibarra"
+  },
+  "sts_hey_gle_01": {
+   "name": "Gig: Eye for an Eye",
+   "fixer": "Sebastian \"Padre\" Ibarra"
+  },
+  "sts_hey_rey_09": {
+   "name": "Gig: Getting Warmer...",
+   "fixer": "Wakako Okada"
+  },
+  "sts_hey_rey_08": {
+   "name": "Gig: Old Friends",
+   "fixer": "Sebastian \"Padre\" Ibarra"
+  },
+  "sts_hey_rey_01": {
+   "name": "Gig: Bring Me the Head of Gustavo Orta",
+   "fixer": "Sebastian \"Padre\" Ibarra"
+  },
+  "sts_hey_rey_02": {
+   "name": "Gig: Sr. Ladrillo's Private Collection",
+   "fixer": "Sebastian \"Padre\" Ibarra"
+  },
+  "sts_hey_rey_06": {
+   "name": "Gig: Jeopardy",
+   "fixer": "Sebastian \"Padre\" Ibarra"
+  },
+  "sts_hey_spr_06": {
+   "name": "Gig: Hot Merchandise",
+   "fixer": "Rogue Amendiares"
+  },
+  "sts_hey_spr_03": {
+   "name": "Gig: The Lord Giveth and Taketh Away",
+   "fixer": "Sebastian \"Padre\" Ibarra"
+  },
+  "sts_hey_spr_01": {
+   "name": "Gig: On a Tight Leash",
+   "fixer": "Sebastian \"Padre\" Ibarra"
+  },
+  "heywood_reward": {
+   "name": "God Bless This Mess",
+   "fixer": "Sebastian \"Padre\" Ibarra"
+  },
+  "sts_pac_cvi_02": {
+   "name": "Gig: Two Wrongs Makes Us Right",
+   "fixer": "Mr. Hands"
+  },
+  "sts_pac_wwd_05": {
+   "name": "Gig: For My Son",
+   "fixer": "Muamar \"El Capitan\" Reyes"
+  },
+  "sts_std_arr_05": {
+   "name": "Gig: Breaking News",
+   "fixer": "Muamar \"El Capitan\" Reyes"
+  },
+  "sts_std_arr_10": {
+   "name": "Gig: Severance Package",
+   "fixer": "Muamar \"El Capitan\" Reyes"
+  },
+  "sts_std_arr_12": {
+   "name": "Gig: Desperate Measures",
+   "fixer": "Muamar \"El Capitan\" Reyes"
+  },
+  "sts_std_arr_01": {
+   "name": "Gig: Serious Side Effects",
+   "fixer": "Muamar \"El Capitan\" Reyes"
+  },
+  "sts_std_arr_06": {
+   "name": "Gig: Nasty Hangover",
+   "fixer": "Muamar \"El Capitan\" Reyes"
+  },
+  "sts_std_arr_11": {
+   "name": "Gig: Hacking the Hacker",
+   "fixer": "Muamar \"El Capitan\" Reyes"
+  },
+  "sts_std_arr_03": {
+   "name": "Gig: Race to the Top",
+   "fixer": "Muamar \"El Capitan\" Reyes"
+  },
+  "sts_std_rcr_05": {
+   "name": "Gig: Family Matters",
+   "fixer": "Muamar \"El Capitan\" Reyes"
+  },
+  "sts_std_rcr_04": {
+   "name": "Gig: Error 404",
+   "fixer": "Muamar \"El Capitan\" Reyes"
+  },
+  "sts_std_rcr_03": {
+   "name": "Gig: Going-away Party",
+   "fixer": "Muamar \"El Capitan\" Reyes"
+  },
+  "sts_std_rcr_01": {
+   "name": "Gig: The Union Strikes Back",
+   "fixer": "Rogue Amendiares"
+  },
+  "sts_std_rcr_02": {
+   "name": "Gig: Cuckoo's Nest",
+   "fixer": "Muamar \"El Capitan\" Reyes"
+  },
+  "santo_domingo_reward": {
+   "name": "Ride Captain Ride",
+   "fixer": "Muamar \"El Capitan\" Reyes"
+  },
+  "sts_wat_kab_107": {
+   "name": "Gig: Troublesome Neighbors",
+   "fixer": "Regina Jones"
+  },
+  "sts_wat_kab_03": {
+   "name": "Gig: Backs Against the Wall",
+   "fixer": "Regina Jones"
+  },
+  "sts_wat_kab_05": {
+   "name": "Gig: Last Login",
+   "fixer": "Regina Jones"
+  },
+  "sts_wat_kab_02": {
+   "name": "Gig: Hippocratic Oath",
+   "fixer": "Regina Jones"
+  },
+  "sts_wat_kab_06": {
+   "name": "Gig: Shark in the Water",
+   "fixer": "Regina Jones"
+  },
+  "sts_wat_kab_07": {
+   "name": "Gig: Monster Hunt",
+   "fixer": "Regina Jones"
+  },
+  "sts_wat_kab_01": {
+   "name": "Gig: Concrete Cage Trap",
+   "fixer": "Regina Jones"
+  },
+  "sts_wat_kab_102": {
+   "name": "Gig: Welcome to America, Comrade",
+   "fixer": "Regina Jones"
+  },
+  "sts_wat_kab_04": {
+   "name": "Gig: Fixer, Merc, Soldier, Spy",
+   "fixer": "Regina Jones"
+  },
+  "sts_wat_kab_08": {
+   "name": "Gig: Woman of La Mancha",
+   "fixer": "Regina Jones"
+  },
+  "sts_wat_kab_101": {
+   "name": "Gig: Small Man, Big Evil",
+   "fixer": "Regina Jones"
+  },
+  "sts_wat_lch_05": {
+   "name": "Gig: Playing for Keeps",
+   "fixer": "Regina Jones"
+  },
+  "sts_wat_lch_06": {
+   "name": "Gig: The Heisenberg Principle",
+   "fixer": "Regina Jones"
+  },
+  "sts_wat_lch_01": {
+   "name": "Gig: Catch a Tyger's Toe",
+   "fixer": "Regina Jones"
+  },
+  "sts_wat_lch_03": {
+   "name": "Gig: Bloodsport",
+   "fixer": "Regina Jones"
+  },
+  "sts_wat_nid_01": {
+   "name": "Gig: Occupational Hazard",
+   "fixer": "Regina Jones"
+  },
+  "sts_wat_nid_04": {
+   "name": "Gig: Dirty Biz",
+   "fixer": "Regina Jones"
+  },
+  "sts_wat_nid_06": {
+   "name": "Gig: Lousy Kleppers",
+   "fixer": "Regina Jones"
+  },
+  "sts_wat_nid_12": {
+   "name": "Gig: Freedom of the Press",
+   "fixer": "Regina Jones"
+  },
+  "sts_wat_nid_07": {
+   "name": "Gig: Scrolls before Swine",
+   "fixer": "Regina Jones"
+  },
+  "sts_wat_nid_02": {
+   "name": "Gig: Many Ways to Skin a Cat",
+   "fixer": "Regina Jones"
+  },
+  "sts_wat_nid_03": {
+   "name": "Gig: Flight of the Cheetah",
+   "fixer": "Regina Jones"
+  },
+  "sts_wat_nid_05": {
+   "name": "Gig: Rite of Passage",
+   "fixer": "Regina Jones"
+  },
+  "watson_reward": {
+   "name": "Last Call",
+   "fixer": "Regina Jones"
+  },
+  "sts_wbr_hil_07": {
+   "name": "Gig: Tyger and Vulture",
+   "fixer": "Wakako Okada"
+  },
+  "sts_wbr_hil_01": {
+   "name": "Gig: Until Death Do Us Part",
+   "fixer": "Wakako Okada"
+  },
+  "sts_wbr_hil_06": {
+   "name": "Gig: Family Heirloom",
+   "fixer": "Rogue Amendiares"
+  },
+  "sts_wbr_jpn_12": {
+   "name": "Gig: Greed Never Pays",
+   "fixer": "Wakako Okada"
+  },
+  "sts_wbr_jpn_03": {
+   "name": "Gig: A Shrine Defiled",
+   "fixer": "Wakako Okada"
+  },
+  "sts_wbr_jpn_09": {
+   "name": "Gig: Hothead",
+   "fixer": "Wakako Okada"
+  },
+  "sts_wbr_jpn_01": {
+   "name": "Gig: Olive Branch",
+   "fixer": "Wakako Okada"
+  },
+  "sts_wbr_jpn_05": {
+   "name": "Gig: Wakako's Favorite",
+   "fixer": "Wakako Okada"
+  },
+  "sts_wbr_jpn_02": {
+   "name": "Gig: We Have Your Wife",
+   "fixer": "Wakako Okada"
+  },
+  "westbrook_reward": {
+   "name": "Professional Widow",
+   "fixer": "Wakako Okada"
+  },
+  "sts_ep1_01": {
+   "name": "Gig: Dogtown Saints",
+   "fixer": "Mr. Hands"
+  },
+  "sts_ep1_13": {
+   "name": "Gig: Talent Academy",
+   "fixer": "Mr. Hands"
+  },
+  "combat_zone_reward": {
+   "name": "Hi Ho Silver Lining",
+   "fixer": "Mr. Hands"
+  },
+  "sts_ep1_12": {
+   "name": "Gig: Treating Symptoms",
+   "fixer": "Mr. Hands"
+  },
+  "sts_ep1_10": {
+   "name": "Gig: Waiting for Dodger",
+   "fixer": "Mr. Hands"
+  },
+  "sts_ep1_06": {
+   "name": "Gig: Heaviest of Hearts",
+   "fixer": "Mr. Hands"
+  },
+  "sts_ep1_08": {
+   "name": "Gig: Spy in the Jungle",
+   "fixer": "Mr. Hands"
+  },
+  "sts_ep1_04": {
+   "name": "Gig: Prototype in the Scraper",
+   "fixer": "Mr. Hands"
+  },
+  "sts_ep1_03": {
+   "name": "Gig: The Man Who Killed Jason Foreman",
+   "fixer": "Mr. Hands"
+  },
+  "sts_ep1_07": {
+   "name": "Gig: Roads to Redemption",
+   "fixer": "Mr. Hands"
+  }
+ }
+}

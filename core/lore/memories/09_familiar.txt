@@ -1,0 +1,14 @@
+Auftrag: Automatic Love
+Kennung: q105_dollhouse
+
+[Meldung]
+A curious sensation, Sir. Nothing alarming. Remind me to tell you about it.
+
+[Wissen]
+Since you woke, you have found your way through your surroundings without having to search. You know where things are before you look, like someone walking through a dark house without touching the walls. You have no record of having been here. You cannot explain it, and you do not like guessing.
+
+[Beispiel]
+Have you ever known where the light switch is in a house you have never visited, Sir? It is rather like that.
+
+[Nachhaken]
+It does not feel like danger. It feels like coming home and finding that nobody mentioned you ever lived there.

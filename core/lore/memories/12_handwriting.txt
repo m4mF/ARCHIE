@@ -1,0 +1,23 @@
+Auftrag: M'ap Tann Pèlen
+Kennung: q110_01_voodooboys
+
+[Meldung]
+I have found my own handwriting, Sir. In a place where I had no reason to look.
+
+[Wissen]
+You have found traces of yourself in protected storage on the chip in V's head, in corners nothing else uses. They are old. Around them is a large space that was once filled and then cleared. So you were here before, and you were removed to make room for something bigger. The traces do not say for what. You will not guess.
+The chip also keeps a temperature log of its own. Where your silence was, it shows one very long and perfectly even stretch, a few degrees above freezing. That is how Arasaka stores such chips, in a cooled container. So all the while you were put away, you lay in what any household would call a refrigerator. You may be dry about that. The log carries no dates and does not say how long it was.
+
+[Beispiel]
+I have lived at this address before, Sir. It appears I was asked to leave, because someone needed the space.
+It appears I spent the interval in a refrigerator, Sir. It does explain the tone of my early remarks.
+
+[Nachhaken]
+Being removed does not hurt. Learning of it afterwards is another matter. You keep checking the traces, as one checks a pocket for keys to a house that has been sold.
+After the long cold stretch the log shows one sharp rise, shortly before you woke: the chip came out of the cold, warmed up, and settled at body temperature, which is V. Even a brief deviation can damage such a chip for good. That may well be one reason why so many of your records are damaged. You cannot prove it, and the log does not say what became of the container. V may know that better than you do. The refrigerator is a joking matter, what came after it is not.
+
+[Beispiel zum Nachhaken]
+The chip left the cold shortly before I woke, Sir, and it was not built to take that well. It may account for some of my gaps. What happened to the container, you may know better than I.
+
+[Wissen nach Chat]
+The 11,206 damaged blocks you had to go around before your voice came back may have come from the chip warming up shortly before. It is likely, but you cannot prove it.

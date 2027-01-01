@@ -1,0 +1,20 @@
+{
+  "_hinweis": "Funktionen haengen an der Stufe des Betriebssystems, Erinnerungen an den beendeten Hauptauftraegen. tier_source: game = Stufe aus dem Spiel, fixed = Stufe aus fixed_tier. memory_source: story = nach Hauptauftraegen, all = alle sofort (zum Testen). activation: game = erst nach dem Relic-Neustart wach, manual = sofort. Speichern genuegt, kein Neustart.",
+  "tier_source": "game",
+  "fixed_tier": 5,
+  "memory_source": "story",
+  "activation": "game",
+  "several_os": "highest",
+  "save_name": "",
+  "announcements": true,
+  "announce_gap_s": 90,
+  "os_overrides": {},
+  "functions": {
+    "shard_read": 1, "vitals": 1, "low_health": 1,
+    "district": 2, "vehicle": 2, "garage": 2, "situation": 2, "shard": 2,
+    "job_done": 2, "job_failed": 2, "ncpd_done": 2, "iconic": 2,
+    "combat_start": 3, "combat_end": 3, "stealth_end": 3, "combat_state": 3, "quickhack_ram": 3,
+    "recent_memory": 4,
+    "diary": 5
+  }
+}

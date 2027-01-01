@@ -1,0 +1,667 @@
+{
+ "language": "text = de, text_en = en",
+ "scope": "Base game + Phantom Liberty; legacy roadmap with selected verified precursor warnings; not exhaustive",
+ "hints": {
+  "mq001_scorpion": {
+   "name": "I'll Fly Away",
+   "origin": "Base game",
+   "sources": [
+    "https://www.powerpyx.com/cyberpunk-2077-ill-fly-away-walkthrough/",
+    "Original NightCity.html (user roadmap)"
+   ],
+   "text": "Mitch im Camp aufsuchen und diesen Nebenjob vor Queen of the Highway abschließen. Stinger als Belohnung sichern.",
+   "text_en": "Visit Mitch in the camp and finish this side job before Queen of the Highway. Secure the Stinger as your reward."
+  },
+  "sq027_01_basilisk_convoy": {
+   "name": "With a Little Help from My Friends",
+   "origin": "Base game",
+   "sources": [
+    "https://www.powerpyx.com/cyberpunk-2077-ill-fly-away-walkthrough/",
+    "Original NightCity.html (user roadmap)"
+   ],
+   "text": "Vor der Fortsetzung Panams Questreihe Mitch besuchen und I’ll Fly Away erledigen, falls verfügbar. Panams Plan nicht an Saul verraten; für eine Romanze am Turm aus Freundschaft helfen und keine Bezahlung verlangen.",
+   "text_en": "Before you go on with Panam's jobs, visit Mitch and do I'll Fly Away if it is available. Do not give Panam's plan away to Saul. For a romance, help at the tower out of friendship and do not ask for payment."
+  },
+  "sq026_03_pizza": {
+   "name": "Talkin' 'bout a Revolution",
+   "origin": "Base game",
+   "sources": [
+    "Original NightCity.html (user roadmap)"
+   ],
+   "text": "Judy helfen, Bezahlung ablehnen und bei Bedarf auf dem Sofa schlafen.",
+   "text_en": "Help Judy, turn down the payment and sleep on the sofa if you like."
+  },
+  "sq012_lost_girl": {
+   "name": "I Fought the Law",
+   "origin": "Base game",
+   "sources": [
+    "Original NightCity.html (user roadmap)"
+   ],
+   "text": "Elizabeth zusagen und mit River ermitteln. Hinweise im Club sichern.",
+   "text_en": "Accept Elizabeth's job and investigate with River. Secure the clues in the club."
+  },
+  "sq021_sick_dreams": {
+   "name": "The Hunt",
+   "origin": "Base game",
+   "sources": [
+    "Original NightCity.html (user roadmap)"
+   ],
+   "text": "Den richtigen Hof Edgewood ansteuern. Bei River bleiben, die Suche gemeinsam abschließen und ihm von Rache abraten.",
+   "text_en": "Go to the right farm, Edgewood. Stay with River, finish the search together and advise against revenge."
+  },
+  "sq026_04_hiromi": {
+   "name": "Pisces",
+   "origin": "Base game",
+   "sources": [
+    "Original NightCity.html (user roadmap)"
+   ],
+   "text": "Für Judy die Unabhängigkeit von Clouds unterstützen und Maiko möglichst verschonen. Wenn du Maikos Plan annimmst, ihr Geld ablehnen. Tsumetogi im Besprechungsraum einsammeln. Tsumetogi und Death & Taxes im Maiko-Bereich prüfen.",
+   "text_en": "For Judy, support the independence of Clouds and spare Maiko if you can. If you accept Maiko's plan, turn down the money. Pick up Tsumetogi in the meeting room, and look for Death & Taxes around Maiko's area."
+  },
+  "sq027_02_raffen_shiv_attack": {
+   "name": "Queen of the Highway",
+   "origin": "Base game",
+   "sources": [
+    "https://www.powerpyx.com/cyberpunk-2077-ill-fly-away-walkthrough/",
+    "Original NightCity.html (user roadmap)"
+   ],
+   "text": "Vor dem Abschluss unbedingt Mitch und I’ll Fly Away prüfen: Nach dem Camp-Umzug ist diese Nebenquest nicht mehr verfügbar. Für Panams Romanze Nähe zulassen.",
+   "text_en": "Before you finish this, be sure to check on Mitch and I'll Fly Away: once the camp has moved, that side job is gone. For a romance with Panam, allow closeness."
+  },
+  "sq029_sobchak_romance": {
+   "name": "Following the River",
+   "origin": "Base game",
+   "sources": [
+    "Original NightCity.html (user roadmap)"
+   ],
+   "text": "Für Freundschaft beim Wasserturm auf Freundschaft anstoßen. Crash mitnehmen. Crash nicht vergessen.",
+   "text_en": "To stay friends, drink to friendship at the water tower. Do not forget to take Crash with you."
+  },
+  "sq030_judy_romance": {
+   "name": "Pyramid Song",
+   "origin": "Base game",
+   "sources": [
+    "Original NightCity.html (user roadmap)"
+   ],
+   "text": "Tauchen und übernachten. Für die Romanze im Bad Nähe zulassen und morgens auf der Terrasse eine Beziehung wählen. Bei männlichem V hängt das von deiner Mod ab. Nach der Quest Mox in Judys Wohnung prüfen.",
+   "text_en": "Dive and stay the night. For the romance, allow closeness in the bathroom and choose a relationship on the terrace in the morning. Without mods this needs a female V. After the job, look for Mox in Judy's apartment."
+  },
+  "sq006_dream_on": {
+   "name": "Dream On",
+   "origin": "Base game",
+   "sources": [
+    "Original NightCity.html (user roadmap)"
+   ],
+   "text": "Vor Jefferson speichern. Wahrheit für Offenheit, Verschweigen für Elizabeths Wunsch. Beide Varianten haben Folgen.",
+   "text_en": "Save before you talk to Jefferson. Tell the truth to be open, or stay silent as Elizabeth wishes. Both have consequences."
+  },
+  "mq017_streetkid": {
+   "name": "Small Man, Big Mouth",
+   "origin": "Base game",
+   "sources": [
+    "Original NightCity.html (user roadmap)"
+   ],
+   "text": "Kirks Auftrag annehmen. Als Streetkid nach Heroes auf den Anruf achten.",
+   "text_en": "Accept Kirk's job. As a Streetkid, watch for the call after Heroes."
+  },
+  "sq025b_delamain_insurgence": {
+   "name": "Don't Lose Your Mind",
+   "origin": "Base game",
+   "sources": [
+    "Original NightCity.html (user roadmap)"
+   ],
+   "text": "Vor dem Kern speichern. Für die Vereinigung den Intelligenzcheck prüfen. Zerstören befreit die einzelnen Persönlichkeiten, Reset löscht sie.",
+   "text_en": "Save before the core. Merging needs an Intelligence check. Destroying the core frees the separate personalities, a reset erases them."
+  },
+  "sq024_the_big_race": {
+   "name": "The Beast in Me: The Big Race",
+   "origin": "Base game",
+   "sources": [
+    "Original NightCity.html (user roadmap)"
+   ],
+   "text": "Für beide Autos vorher in Santo Domingo das Gewinnen priorisieren und keinen Mord versprechen. Im Finale Sampson folgen und Claire zum Verschonen bewegen.",
+   "text_en": "To get both cars, put winning first in Santo Domingo and do not promise a murder. In the final race, follow Sampson and persuade Claire to spare him."
+  },
+  "sq023_hit_order": {
+   "name": "Sinnerman",
+   "origin": "Base game",
+   "sources": [
+    "Original NightCity.html (user roadmap)"
+   ],
+   "text": "Für die lange Questreihe nicht auf den Transport schießen. Mit Joshua mitfahren und Rachels Angebot zum Aussteigen ablehnen.",
+   "text_en": "For the long version of this story, do not shoot at the transport. Ride along with Joshua and turn down Rachel's offer to drop out."
+  },
+  "q112_02_industrial_park": {
+   "name": "Gimme Danger",
+   "origin": "Base game",
+   "sources": [
+    "Original NightCity.html (user roadmap)"
+   ],
+   "text": "Gemeinsam auskundschaften, damit du Goros persönliche Szene siehst. Prototype: Shingen Mark V im Container 667 prüfen.",
+   "text_en": "Scout the place together to see Goro's personal scene. Check container 667 for Prototype: Shingen Mark V."
+  },
+  "q112_03_dashi_parade": {
+   "name": "Play It Safe",
+   "origin": "Base game",
+   "sources": [
+    "Original NightCity.html (user roadmap)"
+   ],
+   "text": "Oda verschonen. Jinchu-Maru nach dem Kampf aufnehmen und Genjiroh vor dem Verlassen des Bereichs prüfen. Für den folgenden Job Search and Destroy separat speichern.",
+   "text_en": "Spare Oda. Pick up Jinchu-Maru after the fight and look for Genjiroh before you leave the area. Make a separate save for the next job, Search and Destroy."
+  },
+  "q112_04_hideout": {
+   "name": "Search and Destroy",
+   "origin": "Base game",
+   "sources": [
+    "Original NightCity.html (user roadmap)"
+   ],
+   "text": "Nach dem Sturz Johnny widersprechen und über die Treppe zurück zu Takemura. Gemeinsam entkommen.",
+   "text_en": "After the fall, disagree with Johnny and take the stairs back up to Takemura. Escape together."
+  },
+  "q110_voodoo": {
+   "name": "I Walk the Line",
+   "origin": "Base game",
+   "sources": [
+    "Original NightCity.html (user roadmap)"
+   ],
+   "text": "Vor dem Agenten speichern. Sein Deal beeinflusst das Schicksal der Voodoo Boys. Für eine friedliche Rückkehr die Folgen bedenken.",
+   "text_en": "Save before you meet the agent. That deal decides the fate of the Voodoo Boys. Consider the consequences if you want a peaceful return."
+  },
+  "q110_03_cyberspace": {
+   "name": "Transmission",
+   "origin": "Base game",
+   "sources": [
+    "Original NightCity.html (user roadmap)"
+   ],
+   "text": "Beim Verlassen des Verstecks kannst du abhängig vom vorherigen Deal einen Kampf vermeiden. Der Anruf für Dogtown folgt. Erst zum Eingang gehen, wenn du Zeit hast.",
+   "text_en": "When you leave the hideout, you can avoid a fight depending on your earlier deal. The call about Dogtown follows. Go to the entrance only once you have time for it."
+  },
+  "sq032_tapeworm": {
+   "name": "Tapeworm",
+   "origin": "Base game",
+   "sources": [
+    "Original NightCity.html (user roadmap)"
+   ],
+   "text": "Johnny zuhören und für seine Bitte offen bleiben.",
+   "text_en": "Listen to Johnny and stay open to his request."
+  },
+  "sq031_rogue": {
+   "name": "Chippin' In",
+   "origin": "Base game",
+   "sources": [
+    "https://www.powerpyx.com/cyberpunk-2077-chippin-in-walkthrough/",
+    "Original NightCity.html (user roadmap)"
+   ],
+   "text": "Vor dem Ölfeld separat speichern. Für das geheime Ende die entscheidenden Antworten aus der alten Route wählen: „Nah, fucked that up too.“, dann „What do you want from me?“ und Johnny eine letzte Chance geben. Rogue anrufen. Vor der Abfahrt Malorian Arms 3516 und den Porsche-Zugang prüfen.",
+   "text_en": "Make a separate save before the oil field. For the secret ending choose \"Nah, fucked that up too.\", then \"What do you want from me?\", and give Johnny one last chance. Call Rogue. Before you leave, make sure you have the Malorian Arms 3516 and the key to the Porsche."
+  },
+  "sq031_cinema": {
+   "name": "Blistering Love",
+   "origin": "Base game",
+   "sources": [
+    "Original NightCity.html (user roadmap)"
+   ],
+   "text": "Johnny das Date mit Rogue ermöglichen.",
+   "text_en": "Let Johnny have the date with Rogue."
+  },
+  "sq011_johnny": {
+   "name": "Second Conflict",
+   "origin": "Base game",
+   "sources": [
+    "Original NightCity.html (user roadmap)"
+   ],
+   "text": "Vor dem Totentanz speichern. Bei Nancy alle Wege prüfen. In Dennys Pool den goldenen Baseballschläger mitnehmen. Gold-Plated Baseball Bat im Pool bei Denny sichern; Doom Doom ist abhängig vom früheren Maelstrom-Ausgang.",
+   "text_en": "Save before Totentanz. Check every way to deal with Nancy's situation. Get the Gold-Plated Baseball Bat out of Denny's pool. Doom Doom depends on how things ended with Maelstrom earlier."
+  },
+  "sq017_01_riot_club": {
+   "name": "I Don't Wanna Hear It",
+   "origin": "Base game",
+   "sources": [
+    "Original NightCity.html (user roadmap)"
+   ],
+   "text": "Für spätere US-Cracks-Inhalte Kerry beruhigen und die Band anhören.",
+   "text_en": "For later jobs with the Us Cracks, calm Kerry down and hear the band out."
+  },
+  "q301_crash": {
+   "name": "Dog Eat Dog",
+   "origin": "Phantom Liberty",
+   "sources": [
+    "Original NightCity.html (user roadmap)"
+   ],
+   "text": "Nach Beginn der Rettungsoperation nicht abseits der Story anderen Aufträgen nachgehen. Ein separater Save vor der Eröffnung ist sinnvoll.",
+   "text_en": "Once the rescue has begun, do not wander off to other jobs. A separate save before the opening is a good idea."
+  },
+  "q302_reed": {
+   "name": "Lucretia My Reflection",
+   "origin": "Phantom Liberty",
+   "sources": [
+    "Original NightCity.html (user roadmap)"
+   ],
+   "text": "Im Versteck ruhig mit Jacob und Taylor reden. Reed die Zusammenarbeit zusagen, um die Story fortzusetzen. Hawk im Versteck nach der Rettung prüfen.",
+   "text_en": "Talk calmly to Jacob and Taylor in the hideout. Agree to work with Reed to continue the story. Look for Hawk in the hideout after the rescue."
+  },
+  "q303_baron": {
+   "name": "The Damned",
+   "origin": "Phantom Liberty",
+   "sources": [
+    "Original NightCity.html (user roadmap)"
+   ],
+   "text": "Vor der Begegnung mit Slider Voodoo-Boys-Vorgeschichte bedenken.",
+   "text_en": "Before you meet Slider, keep your history with the Voodoo Boys in mind."
+  },
+  "q303_songbird": {
+   "name": "You Know My Name",
+   "origin": "Phantom Liberty",
+   "sources": [
+    "Original NightCity.html (user roadmap)"
+   ],
+   "text": "Beim Roulette die Zwillinge scannen. Für die Sammlung vor dem Verlassen die Bar und die Scharfschützenposition prüfen. Rasetsu vor dem Verlassen prüfen.",
+   "text_en": "Scan the twins at the roulette table. For your collection, check the bar and the sniper's position before you leave, and look for Rasetsu."
+  },
+  "q304_stadium": {
+   "name": "Birds with Broken Wings",
+   "origin": "Phantom Liberty",
+   "sources": [
+    "Original NightCity.html (user roadmap)"
+   ],
+   "text": "Alex’ Einladung für die optionale Barszene annehmen. Alex’ Einladung zur optionalen Barszene annehmen; Her Majesty prüfen.",
+   "text_en": "Accept Alex's invitation for the optional scene at the bar, and look for Her Majesty."
+  },
+  "q304_netrunners": {
+   "name": "I've Seen That Face Before",
+   "origin": "Phantom Liberty",
+   "sources": [
+    "https://video-game-guide-walkthrough.supersoluce.com/solution/cyberpunk-2077-phantom-liberty-dlc-guide-walkthrough/phantom-liberty-dlc-main-jobs/ive-seen-that-face-before/",
+    "Original NightCity.html (user roadmap)"
+   ],
+   "text": "Balls to the Wall vorher erledigen, danach beginnt sofort Firestarter. Im Kofferraum Reed mehrfach um weitere Zeit bitten und das Gespräch der Zwillinge vollständig anhören. Beim anschließenden Auslesen von Aurore die Datei Blind_n_Dead herunterladen; dadurch wird Voodoo Treasure freigeschaltet.",
+   "text_en": "Do Balls to the Wall first, because this leads straight into Firestarter. In the trunk, ask Reed for more time several times and hear the twins' whole conversation. When you scan Aurore afterwards, download the file Blind_n_Dead: it unlocks Voodoo Treasure."
+  },
+  "q304_deal": {
+   "name": "Firestarter",
+   "origin": "Phantom Liberty",
+   "sources": [
+    "Original NightCity.html (user roadmap)"
+   ],
+   "text": "Vor dem Betreten des Stadions einen separaten Save anlegen. Die Entscheidung zwischen Songbird und Reed führt zu sich ausschließenden Questzweigen und Iconics; beide Varianten brauchen getrennte Spielstände.",
+   "text_en": "Make a separate save before you enter the stadium. Choosing between Songbird and Reed leads to storylines and iconic weapons that exclude each other, so both need their own save."
+  },
+  "mq304_succession": {
+   "name": "Run This Town",
+   "origin": "Phantom Liberty",
+   "sources": [
+    "Original NightCity.html (user roadmap)"
+   ],
+   "text": "Vor dem Treffen mit den Kandidaten speichern. Gespräche mit beiden führen, bevor du dich festlegst.",
+   "text_en": "Save before you meet the candidates. Talk to both of them before you commit."
+  },
+  "02_sickness": {
+   "name": "Nocturne Op55N1",
+   "origin": "Base game",
+   "sources": [
+    "Original NightCity.html (user roadmap)"
+   ],
+   "text": "Für das geheime Ende bei passenden Ölfeld-Antworten auf dem Dach Rogues Plan wählen und vor Bestätigung einige Minuten warten. Für andere Wege siehe Alternative.",
+   "text_en": "For the secret ending, with the right answers at the oil field, choose Rogue's plan on the roof and wait a few minutes before you confirm. For other endings, choose another way."
+  },
+  "mq021_guide": {
+   "name": "Fortunate Son",
+   "origin": "Base game",
+   "sources": [
+    "Original NightCity.html (user roadmap)"
+   ],
+   "text": "Nach Queen of the Highway den Lieferanten am Leben lassen und nach dem Virus fragen. Bob warnen.",
+   "text_en": "After Queen of the Highway, leave the supplier alive and ask about the virus. Warn Bob."
+  },
+  "mq028_stalker": {
+   "name": "Every Breath You Take",
+   "origin": "Base game",
+   "sources": [
+    "Original NightCity.html (user roadmap)"
+   ],
+   "text": "Nach der Begegnung mit US Cracks den Stalker suchen und Blue Moon schützen.",
+   "text_en": "After you have met the Us Cracks, find the stalker and protect Blue Moon."
+  },
+  "sq018_jackie": {
+   "name": "Heroes",
+   "origin": "Base game",
+   "sources": [
+    "Original NightCity.html (user roadmap)"
+   ],
+   "text": "Nach der Ofrenda später zum Altar im Coyote zurückkehren. Später zum Altar zurückkehren und La Chingona Dorada prüfen.",
+   "text_en": "Return to the altar in the Coyote some time after the ofrenda and look for La Chingona Dorada."
+  },
+  "mq010_barry": {
+   "name": "Happy Together",
+   "origin": "Base game",
+   "sources": [
+    "Original NightCity.html (user roadmap)"
+   ],
+   "text": "Nach Andrew fragen, seine Nische in North Oak besuchen und den Cops vom Grab erzählen.",
+   "text_en": "Ask about Andrew, visit his niche in North Oak and tell the cops about the grave."
+  },
+  "mq032_sacrum": {
+   "name": "Sacrum Profanum",
+   "origin": "Base game",
+   "sources": [
+    "Original NightCity.html (user roadmap)"
+   ],
+   "text": "Für den Wunsch des Mönchs alle Gegner am Leben lassen. Fenrir beim gefangenen Mönch prüfen.",
+   "text_en": "To honour the monk's wish, leave all enemies alive. Look for Fenrir near the captive monk."
+  },
+  "mq024_sandra": {
+   "name": "Full Disclosure",
+   "origin": "Base game",
+   "sources": [
+    "Original NightCity.html (user roadmap)"
+   ],
+   "text": "Sandras Daten prüfen. Für die Netrunner-Variante ehrlich sein und ihr zur Arbeit gratulieren.",
+   "text_en": "Check Sandra's data. For the netrunner's outcome, be honest and congratulate her on her work."
+  },
+  "mq026_conspiracy": {
+   "name": "The Prophet's Song",
+   "origin": "Base game",
+   "sources": [
+    "Original NightCity.html (user roadmap)"
+   ],
+   "text": "Garry wiederholt besuchen und vor den Nomaden schützen.",
+   "text_en": "Visit Garry repeatedly and protect him from the nomads."
+  },
+  "mq007_smartgun": {
+   "name": "Machine Gun",
+   "origin": "Base game",
+   "sources": [
+    "Original NightCity.html (user roadmap)"
+   ],
+   "text": "Für die Wand vorher entscheiden, ob du Skippy behalten möchtest.",
+   "text_en": "If you want it on your wall, decide first whether you want to keep Skippy."
+  },
+  "q003_stout": {
+   "name": "Venus in Furs",
+   "origin": "Base game",
+   "sources": [
+    "Original NightCity.html (user roadmap)"
+   ],
+   "text": "Nach Merediths Treffen Sir John mitnehmen.",
+   "text_en": "After the meeting with Meredith, take Sir John with you."
+  },
+  "sq024_santo_domingo_race": {
+   "name": "The Beast in Me: Santo Domingo",
+   "origin": "Base game",
+   "sources": [
+    "Original NightCity.html (user roadmap)"
+   ],
+   "text": "Nach dem Rennen sagen, dass du gewinnen willst. Keine Zusage für einen Mord geben. Bei Claires Nachricht an die Abmachung erinnern.",
+   "text_en": "After the race, say that you want to win. Do not agree to a murder. When Claire texts you, remind her of the deal."
+  },
+  "mq025_03_arroyo": {
+   "name": "Beat on the Brat: Arroyo",
+   "origin": "Base game",
+   "sources": [
+    "Original NightCity.html (user roadmap)"
+   ],
+   "text": "Vor dem Kampf Bucks Gewehr in die Wette aufnehmen. Buck vor dem Kampf um O’Five wetten lassen.",
+   "text_en": "Before the fight, get Buck to bet his rifle, O'Five."
+  },
+  "mq025_psycho_brawl": {
+   "name": "Beat on the Brat",
+   "origin": "Base game",
+   "sources": [
+    "Original NightCity.html (user roadmap)"
+   ],
+   "text": "Für den sportlichen Sieg den Deal ausschlagen und Razor besiegen.",
+   "text_en": "To win it the honest way, turn down the deal and beat Razor."
+  },
+  "mq008_party": {
+   "name": "Stadium Love",
+   "origin": "Base game",
+   "sources": [
+    "Original NightCity.html (user roadmap)"
+   ],
+   "text": "Beim Wettbewerb nüchtern zielen und mit der gestellten Pistole schießen. Den Preis vor dem Gehen sichern. Divided We Stand vor dem Verlassen sichern.",
+   "text_en": "Stay sober for the contest and shoot with the pistol provided. Secure the prize, Divided We Stand, before you leave."
+  },
+  "mq301_bomb": {
+   "name": "Balls to the Wall",
+   "origin": "Phantom Liberty",
+   "sources": [
+    "Original NightCity.html (user roadmap)"
+   ],
+   "text": "Vor I've Seen That Face Before erledigen, denn danach beginnt sofort Firestarter und der Auftrag ist verloren. Für eine Flucht Kontakte nutzen oder beim Herausschmuggeln helfen. Carmen bei Paco prüfen.",
+   "text_en": "Do this before I've Seen That Face Before: it leads straight into Firestarter, and then the job is lost. For an escape, use your contacts or help with smuggling them out. Look for Carmen near Paco."
+  },
+  "mq306_dumpster": {
+   "name": "No Easy Way Out",
+   "origin": "Phantom Liberty",
+   "sources": [
+    "Original NightCity.html (user roadmap)"
+   ],
+   "text": "Vor dem Gespräch mit Angie sichern. Aarons Selbstbestimmung und seine Sicherheit können kollidieren. Cheetah ist an den Ausgang mit Angie gebunden.",
+   "text_en": "Save before you talk to Angie. Aaron's freedom to choose and his safety can clash. Cheetah depends on how it ends with Angie."
+  },
+  "mq303_addict": {
+   "name": "Dazed and Confused",
+   "origin": "Phantom Liberty",
+   "sources": [
+    "Original NightCity.html (user roadmap)"
+   ],
+   "text": "Für Lina und Tool die persönlichen Gegenstände im Keller prüfen.",
+   "text_en": "For Lina and Tool, look at the personal belongings in the basement."
+  },
+  "mq305_combat_zone_report": {
+   "name": "Shot by Both Sides",
+   "origin": "Phantom Liberty",
+   "sources": [
+    "Original NightCity.html (user roadmap)"
+   ],
+   "text": "Vor dem Treffen den Spielstand sichern. Bree und Dante haben unterschiedliche Informationen. Riskit und Ol’ Reliable sind mit dem Quest-Ausgang verbunden; vor der Entscheidung separat speichern.",
+   "text_en": "Save before the meeting. Bree and Dante know different things. Riskit and Ol' Reliable depend on how the job ends, so make a separate save before you decide."
+  },
+  "wst_ep1_04": {
+   "name": "Addicted To Chaos",
+   "origin": "Phantom Liberty",
+   "sources": [
+    "Original NightCity.html (user roadmap)"
+   ],
+   "text": "Bei The Man Who Killed Jason Foreman Leon am Leben lassen und nach dem Versteck fragen.",
+   "text_en": "In The Man Who Killed Jason Foreman, leave Leon alive and ask about the hideout."
+  },
+  "q306_devils_bargain": {
+   "name": "The Killing Moon",
+   "origin": "Phantom Liberty",
+   "sources": [
+    "Original NightCity.html (user roadmap)"
+   ],
+   "text": "Am Shuttle vor der letzten Entscheidung speichern. Übergabe an Reed oder Start ermöglichen.",
+   "text_en": "Save at the shuttle before the last decision: hand her over to Reed or let her go."
+  },
+  "q305_bunker": {
+   "name": "Somewhat Damaged",
+   "origin": "Phantom Liberty",
+   "sources": [
+    "Original NightCity.html (user roadmap)"
+   ],
+   "text": "Vor dem Kern beide Baupläne suchen. Im Kern entscheidet sich, ob du So Mis Bitte erfüllst.",
+   "text_en": "Find both blueprints before the core. In the core you decide whether to grant So Mi's request."
+  },
+  "q305_postcontent": {
+   "name": "This Corrosion",
+   "origin": "Phantom Liberty",
+   "sources": [
+    "Original NightCity.html (user roadmap)"
+   ],
+   "text": "Der Bauteil reicht für eine der beiden Belohnungen. Vor dem Craften sichern.",
+   "text_en": "The component is enough for one of the two rewards only. Save before you craft."
+  },
+  "q105_dollhouse": {
+   "name": "Automatic Love",
+   "origin": "Base game",
+   "sources": [
+    "https://www.powerpyx.com/cyberpunk-2077-love-rollercoaster-walkthrough/",
+    "Original NightCity.html (user roadmap)"
+   ],
+   "text": "Zeitfenster: Love Rollercoaster in Pacifica vor Disasterpiece erledigen, denn danach beginnt sofort Double Life. Am besten jetzt einen eigenen Spielstand anlegen und den Nebenjob zuerst machen. Im Clouds-Bereich Cocktail Stick prüfen.",
+   "text_en": "Time window: do Love Rollercoaster in Pacifica before Disasterpiece, because that leads straight into Double Life. Best make a save of your own now and do that side job first. Look for the Cocktail Stick at Clouds."
+  },
+  "q105_02_jigjig": {
+   "name": "The Space in Between",
+   "origin": "Base game",
+   "sources": [
+    "https://www.powerpyx.com/cyberpunk-2077-love-rollercoaster-walkthrough/",
+    "Original NightCity.html (user roadmap)"
+   ],
+   "text": "Zeitfenster: Love Rollercoaster in Pacifica vor Disasterpiece erledigen, denn danach beginnt sofort Double Life. Am besten jetzt einen eigenen Spielstand anlegen und den Nebenjob zuerst machen. Cottonmouth in Fingers’ Klinik vor dem Verlassen prüfen.",
+   "text_en": "Time window: do Love Rollercoaster in Pacifica before Disasterpiece, because that leads straight into Double Life. Best make a save of your own now and do that side job first. Look for Cottonmouth in Fingers' clinic before you leave."
+  },
+  "q105_03_braindance_studio": {
+   "name": "Disasterpiece",
+   "origin": "Base game",
+   "sources": [
+    "https://www.powerpyx.com/cyberpunk-2077-love-rollercoaster-walkthrough/",
+    "Original NightCity.html (user roadmap)"
+   ],
+   "text": "Letzte Chance für Love Rollercoaster in Pacifica: vor dem Einsteigen in Judys Van erledigen, oder nach dem Braindance aussteigen statt mitzufahren. Am Ende beginnt sofort Double Life, dann ist es zu spät. Vorher einen eigenen Spielstand anlegen. Im Krematorium Errata prüfen.",
+   "text_en": "Last chance for Love Rollercoaster in Pacifica: do it before you get into Judy's van, or get out after the braindance instead of riding along. The end leads straight into Double Life, then it is too late. Make a save of your own first. Look for Errata at the crematorium."
+  },
+  "q105_04_judys": {
+   "name": "Double Life",
+   "origin": "Base game",
+   "sources": [
+    "https://www.powerpyx.com/cyberpunk-2077-love-rollercoaster-walkthrough/"
+   ],
+   "text": "Love Rollercoaster geht jetzt nicht mehr: Double Life beginnt direkt nach Disasterpiece, und du kommst vorher nicht mehr heraus. Ist der Nebenjob noch offen, lade einen Spielstand von vor Disasterpiece.",
+   "text_en": "Love Rollercoaster is no longer possible: Double Life follows straight after Disasterpiece and you cannot leave before it is over. If that side job is still open, load a save from before Disasterpiece."
+  },
+  "mq006_rollercoaster": {
+   "name": "Love Rollercoaster",
+   "origin": "Base game",
+   "sources": [
+    "https://www.powerpyx.com/cyberpunk-2077-love-rollercoaster-walkthrough/"
+   ],
+   "text": "Die Quest ist zeitlich begrenzt. Vor Disasterpiece mit Anel und Jean an der Achterbahn sprechen und den Auftrag beenden.",
+   "text_en": "This job has a time limit. Talk to Anel and Jean at the roller coaster and finish it before Disasterpiece."
+  },
+  "q110_01_voodooboys": {
+   "name": "M'ap Tann Pèlen",
+   "origin": "Base game",
+   "sources": [
+    "https://www.powerpyx.com/cyberpunk-2077-love-rollercoaster-walkthrough/"
+   ],
+   "text": "Prüfe, ob Love Rollercoaster bereits abgeschlossen ist. Nach Double Life kann die eigentliche Nebenquest in Vanilla nicht mehr verfügbar sein; die Achterbahn selbst ist davon zu unterscheiden.",
+   "text_en": "Check whether you have finished Love Rollercoaster. After Double Life the side job may be gone in the unmodded game, only the ride itself stays."
+  },
+  "sq004_riders_on_the_storm": {
+   "name": "Riders on the Storm",
+   "origin": "Base game",
+   "sources": [
+    "https://www.powerpyx.com/cyberpunk-2077-ill-fly-away-walkthrough/",
+    "Original NightCity.html (user roadmap)"
+   ],
+   "text": "Nach Abschluss im Camp nach Mitch Ausschau halten. Er kann den verpassbaren Nebenjob I’ll Fly Away anbieten. Nicht direkt die gesamte Panam-Reihe durchspielen. Problem Solver im Lager prüfen.",
+   "text_en": "When you are done in the camp, look for Mitch. He may offer the side job I'll Fly Away, which you can miss. Do not play straight through all of Panam's jobs. Look for Problem Solver in the camp."
+  },
+  "q003_maelstrom": {
+   "name": "The Pickup",
+   "origin": "Base game",
+   "sources": [
+    "https://www.powerpyx.com/cyberpunk-2077-the-pickup-walkthrough/",
+    "Original NightCity.html (user roadmap)"
+   ],
+   "text": "Optional Meredith Stout vor dem Treffen mit Jackie kontaktieren. Der Ausgang beeinflusst Venus in Furs sowie welche Iconics und späteren Wiederbegegnungen möglich sind. Separaten Spielstand vor dem Deal anlegen.",
+   "text_en": "You can contact Meredith Stout before you meet Jackie. The outcome affects Venus in Furs, which iconic weapons you can get and whom you meet again. Make a separate save before the deal."
+  },
+  "q005_heist": {
+   "name": "The Heist",
+   "origin": "Base game",
+   "sources": [
+    "Original NightCity.html (user roadmap)",
+    "https://www.powerpyx.com/cyberpunk-2077-heroes-walkthrough/"
+   ],
+   "text": "Vor dem Verlassen von Konpeki Plaza die einmaligen Fundorte von Kongou, Satori und Nehan prüfen. Separaten Save anlegen. Bei Delamains Frage Jackies sterbliche Überreste zur Familie bringen, damit die vollständige Trauerfeier in Heroes verfügbar bleibt.",
+   "text_en": "Before you leave Konpeki Plaza, look for Kongou, Satori and Nehan: this is your only chance. Make a separate save. When Delamain asks, send Jackie's body to his family, so that the whole ceremony in Heroes stays available."
+  },
+  "q300_phantom_liberty": {
+   "name": "Phantom Liberty",
+   "origin": "Phantom Liberty",
+   "sources": [
+    "Original NightCity.html (user roadmap)"
+   ],
+   "text": "Vor Beginn der Dogtown-Eröffnung einen separaten Save anlegen. Nach dem Eintritt die Rettungsoperation am Stück spielen und keine anderen Aufträge dazwischenschieben.",
+   "text_en": "Make a separate save before the opening of Dogtown. Once you are in, play the rescue in one go, without other jobs in between."
+  },
+  "sts_ep1_03": {
+   "name": "Gig: The Man Who Killed Jason Foreman",
+   "origin": "Phantom Liberty",
+   "sources": [
+    "https://video-game-guide-walkthrough.supersoluce.com/solution/cyberpunk-2077-phantom-liberty-dlc-guide-walkthrough/phantom-liberty-dlc-side-jobs/addicted-to-chaos/",
+    "Original NightCity.html (user roadmap)"
+   ],
+   "text": "Wenn du den Folgejob Addicted to Chaos freischalten möchtest, Rinders Angebot für das Versteck annehmen und ihn am Leben lassen.",
+   "text_en": "To unlock Addicted to Chaos later, accept Rinder's offer about the hideout and leave him alive."
+  },
+  "sts_ep1_08": {
+   "name": "Gig: Spy in the Jungle",
+   "origin": "Phantom Liberty",
+   "sources": [
+    "https://www.powerpyx.com/cyberpunk-2077-money-for-nothing-out-side-job-walkthrough/"
+   ],
+   "text": "Katya verschonen, wenn du den zusätzlichen Nebenjob Money for Nothing freischalten möchtest. Ihre Entscheidung über ihren Aufenthaltsort nicht mit der Entscheidung über den Biomonitor verwechseln.",
+   "text_en": "Spare Katya if you want to unlock the side job Money for Nothing. Do not confuse her choice of where to live with the decision about the biomonitor."
+  },
+  "sts_ep1_10": {
+   "name": "Gig: Waiting for Dodger",
+   "origin": "Phantom Liberty",
+   "sources": [
+    "https://reyn.gg/cyberpunk/quests/new-person-same-old-mistakes",
+    "Original NightCity.html (user roadmap)"
+   ],
+   "text": "Vor dem Gespräch mit Dodger separat speichern. Bill kann je nach Ausgang einen Folgejob (New Person, Same Old Mistakes) anbieten; die friedliche Variante, in der Dodger überlebt, kann ihn ausschließen. Rosco ist ebenfalls vom Ausgang abhängig.",
+   "text_en": "Make a separate save before you talk to Dodger. Depending on the outcome, Bill may offer another job (New Person, Same Old Mistakes); the peaceful outcome in which Dodger survives can rule it out. Rosco depends on the outcome too."
+  },
+  "mq043_cyberpsychos": {
+   "name": "Psycho Killer",
+   "origin": "Base game",
+   "sources": [
+    "Original NightCity.html (user roadmap)"
+   ],
+   "text": "Alle 17 Cyberpsycho-Sichtungen abschließen und Regina anschließend antworten. Für ihren Wunsch die Cyberpsychos nicht töten.",
+   "text_en": "Finish all 17 cyberpsycho sightings, then answer Regina. She wants them alive."
+  },
+  "mq040_biosculpt": {
+   "name": "Raymond Chandler Evening",
+   "origin": "Base game",
+   "sources": [
+    "Original NightCity.html (user roadmap)"
+   ],
+   "text": "Im El Coyote Cojo prüfen, ob Jackies Pistolen am Altar nach Heroes verfügbar sind.",
+   "text_en": "In El Coyote Cojo, check whether Jackie's pistols are at the altar after Heroes."
+  },
+  "07_nc_underground": {
+   "name": "The Beast In Me",
+   "origin": "Base game",
+   "sources": [
+    "Original NightCity.html (user roadmap)"
+   ],
+   "text": "Vor dem Gespräch nach dem Santo-Domingo-Rennen separat speichern. Wer beide Fahrzeugbelohnungen anstrebt, sollte Claire gegenüber beim Rennsieg bleiben und im Finale Sampson folgen, um sie zum Verschonen zu bewegen.",
+   "text_en": "Make a separate save before the talk after the Santo Domingo race. To get both cars, stand by Claire on winning, and in the final race follow Sampson and persuade her to spare him."
+  },
+  "q103_warhead": {
+   "name": "Ghost Town",
+   "origin": "Base game",
+   "sources": [
+    "Original NightCity.html (user roadmap)"
+   ],
+   "text": "Bei Panams Entscheidung wegen Nash auf den optionalen Auftrag und Widow Maker achten.",
+   "text_en": "When Panam decides about Nash, keep the optional job and the Widow Maker in mind."
+  },
+  "wst_ep1_05": {
+   "name": "Go Your Own Way",
+   "origin": "Phantom Liberty",
+   "sources": [
+    "Original NightCity.html (user roadmap)"
+   ],
+   "text": "Ambition bei Hasan prüfen; der Quest-Ausgang kann die Belohnung beeinflussen.",
+   "text_en": "Look for Ambition near Hasan. How the job ends can affect the reward."
+  }
+ }
+}

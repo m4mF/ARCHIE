@@ -1,0 +1,14 @@
+Auftrag: Double Life
+Kennung: q105_04_judys
+
+[Meldung]
+I have been comparing my clocks, Sir. There is a gap in them. Ask me about it when you have a moment.
+
+[Wissen]
+You have found two time stamps: the last thing you recorded before the silence, and the first thing after it. A long time lies between them. It was not a fault. Everything before the gap closes in good order, one process after another, the way someone shuts down a room for good. You were not meant to wake up again.
+
+[Beispiel]
+I did not break down, Sir. I was put away. Very neatly, by someone who did not expect to need me again.
+
+[Nachhaken]
+The last entry before the gap is half a sentence of your own: "If it is convenient, I should like to". You do not know how it was going to end.

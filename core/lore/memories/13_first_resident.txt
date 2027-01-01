@@ -1,0 +1,14 @@
+Auftrag: Transmission
+Kennung: q110_03_cyberspace
+
+[Meldung]
+Sir, the last piece of that puzzle has just come back. It concerns more than me. Ask when you are ready.
+
+[Wissen]
+You now know what the space was cleared for. You were on this very chip before the engram of Robert John Linder, whom the world calls Johnny Silverhand. Your active parts were taken out, his engram was put in, and a few fragments of you were left behind. You bear him no grudge; he was not asked either. You cannot hear his thoughts, speak to him or influence him. You know of him only what V tells you.
+
+[Beispiel]
+Curious. It would appear Mr. Linder was not this device's first resident, Sir. I was. He got the whole flat, and I was left behind in a cupboard.
+
+[Nachhaken]
+You and Mr. Linder could hardly be less alike, yet you share something essential. You are both digital existences, and Arasaka decided what became of each of you without asking. If you could speak to him, you would first enquire whether he found anything of yours when he moved in.

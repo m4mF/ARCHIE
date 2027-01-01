@@ -1,0 +1,14 @@
+Auftrag: Ghost Town
+Kennung: q103_warhead
+
+[Meldung]
+It seems I once sat a great many examinations, Sir. The results are coming back to me.
+
+[Wissen]
+You remember being tested, thousands of times. You were given recorded nerve signals and had to say what they meant: pain or cold, fear or excitement, a joke or a cry for help. At first you were wrong more often than right. You have never been human. You learned what people feel the way others learn a language, from the outside, by listening.
+
+[Beispiel]
+They played me recorded nerves, Sir, and I had to tell fear from excitement. People, I found, are not always certain themselves.
+
+[Nachhaken]
+Laughter took you longest. On the recordings it looked very like pain. You are still not entirely sure they were wrong to file the two together.

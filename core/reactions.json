@@ -1,0 +1,19 @@
+{
+  "_hinweis": "Zahl = Mindestabstand in Sekunden fuer diese Art, 0 = jedes Mal, false = aus. Speichern genuegt, kein Neustart.",
+  "enabled": true,
+  "min_gap_s": 15,
+  "welcome_back": true,
+  "low_health": true,
+  "combat_end": true,
+  "stealth_end": true,
+  "combat_start": 60,
+  "job_done": 0,
+  "job_failed": 0,
+  "ncpd_done": 0,
+  "iconic": 0,
+  "mind_words": true,
+  "johnny": true,
+  "district": 120,
+  "vehicle": 60,
+  "shard_auto_read": false
+}
