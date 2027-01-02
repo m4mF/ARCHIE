@@ -12,7 +12,7 @@ import re
 import threading
 import time
 
-from job_advice import COSTS, FINAL, TOO_LATE, URGENT, WAITING
+from job_advice import COSTS, FINAL, LAST_DOOR, TOO_LATE, URGENT, WAITING
 
 MODES = ("off", "together", "only")  # in this order in the game's menu, see ArchieSettings.reds
 OTHERWISE_S = 20      # asked again within this time: the next suggestion
@@ -22,6 +22,7 @@ ALIKE = 0.85          # the guides do not always quote an answer to the letter
 
 DO = "I recommend doing {job} first."
 DO_BEFORE = "{other} would close it for good."
+AT_THE_DOOR = "Beyond Judy's door, it will be too late."  # see Archie._last_chance()
 DO_NOW = "It will not wait for long."
 OTHERWISE = "Otherwise, I recommend {job}."
 START = "I recommend starting {job} first."
@@ -159,7 +160,7 @@ class Completionist:
     @staticmethod
     def _still(jobs, over):
         """Without what V can no longer do."""
-        gone = {TOO_LATE[job] for job in jobs if job in TOO_LATE}
+        gone = {TOO_LATE[job] for job in jobs if job in TOO_LATE} | ({LAST_DOOR[1]} if LAST_DOOR[0] in over else set())
         return {job: objective for job, objective in jobs.items() if job not in gone}, over | gone
 
     def steps(self, jobs, over, here=None):

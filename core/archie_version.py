@@ -6,7 +6,7 @@ init.lua. build_package.py stops if they differ. Files up to 54 were called ARCH
 
 import re
 
-VERSION = "0.80a"
+VERSION = "0.81a"
 SHAPE = r"v(\d+)(?:\.(\d+))?([a-z]?)"
 FILES = {"full": re.compile(rf"Archie_{SHAPE}\.zip|ARCHIE_(?:CYBERVISION_MO2_)?v(\d+)\.zip"),
          "route": re.compile(rf"Archie_RouteOnly_{SHAPE}\.zip|ARCHIE_ROUTE_ONLY_v(\d+)\.zip")}

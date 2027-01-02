@@ -46,7 +46,6 @@ FUNCTIONS = {
     "iconic": (2, None),
     "situation": (2, "location, vehicle and current job"),
     "garage": (2, "the list of owned vehicles"),
-    "combat_start": (3, None),
     "combat_end": (3, None),
     "stealth_end": (3, None),
     "combat_state": (3, "combat analysis"),

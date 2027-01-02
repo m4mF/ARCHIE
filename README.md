@@ -46,7 +46,7 @@ You need no experience with mods, and no administrator rights. Only if Microsoft
 4. **Step 3:** click "Get a key" and paste your free Gemini key (not needed for the route), pick your microphone, then click "Install". The setup puts the mods into the game, downloads his voice, and A.R.C.H.I.E. greets you. Now you can delete the download.
 5. Start the game. A.R.C.H.I.E. starts and ends with it.
 
-**With Vortex or Mod Organizer 2** the setup only checks and installs no mods. It just switches DeepBide-Telemetry on, which is off by default. Install what is missing with your mod manager, also his own mod `Archie_v0.80a.zip` ("Show file" marks it for you). If your mod manager still lists an older one, such as `ARCHIE_CYBERVISION_MO2`, remove it there.
+**With Vortex or Mod Organizer 2** the setup only checks and installs no mods. It just switches DeepBide-Telemetry on, which is off by default. Install what is missing with your mod manager, also his own mod `Archie_v0.81a.zip` ("Show file" marks it for you). If your mod manager still lists an older one, such as `ARCHIE_CYBERVISION_MO2`, remove it there.
 
 **Only for completionists:** no Gemini key and no AI service. The game's menu then shows nothing but the keys, the volume and the checklist. To switch, run `SETUP.bat` again. For a save in which his quests have already begun, better keep the full version and set the route to "Only the route" in Mod Settings.
 
@@ -78,7 +78,7 @@ Without ArchiveXL he wakes up after the main job "Playing for Time". To have him
 | Hold Numpad 0 | Talk |
 | Numpad decimal key | Stop the answer |
 | Pause | Pause or continue |
-| Numpad - | The last shard you opened: a summary. Press again and he reads all of it aloud. The stop key ends it |
+| Numpad - | The last shard you opened: a summary in his own words. Press again and he reads all of it aloud. The stop key ends it. If he has just offered you his thoughts on a talk with Johnny, this key lets him tell them |
 | Numpad + | Next step for completionists (only if switched on, see below) |
 | Numpad * | Checklist in the browser (only if switched on, see below) |
 
@@ -100,13 +100,15 @@ What he says appears in the game's own subtitles, in time with his voice. They f
 He talks too much, or not enough? With the optional mod Mod Settings, open Mod Settings > A.R.C.H.I.E. in the game:
 
 - **Voice:** volume from 0 to 150 %
-- **Comments:** all comments on or off, the pause between them, and how often he speaks up: Off, Rarely, Normal or Always for the health warning, fights, jobs, special finds, and city and vehicles. The game shows what each level means beside the row. Seconds for every single kind can be set in `reactions.json`
+- **Comments:** all comments on or off, the pause between them, and how often he speaks up: Off, Rarely, Normal or Always for the health warning, fights, jobs, and special finds. Districts and vehicles are simply on or off. The game shows what each level means beside the row. Seconds for every single kind can be set in `reactions.json`
 
 While you follow a main or side job he keeps to the essentials, so that the story can speak for itself: no remarks on fights and the end of the job. Gigs, cyberpsychos and scanner jobs are not affected. To hear everything, set `"quiet_story_jobs": false` in `reactions.json`.
 
-He never comments on a shard on his own, except on the evidence of a scanner job you just finished. Ask for it with the key, or by voice: "Summarise the last shard" or "Read that shard to me". Open another shard while he is still talking about one, and he adds it at the end. A summary takes one Gemini request, reading aloud takes none.
+He never talks about a shard on his own, except about the evidence of a scanner job you just finished. Ask for it with the key, or by voice: "Summarise the last shard" or "Read that shard to me". Open another shard while he is still talking about one, and he adds it at the end. A summary takes one Gemini request, reading aloud takes none.
 
-Only another of the large districts counts as new (Watson, Heywood, Pacifica and so on), not its quarters, rooms and buildings, and he remarks on a vehicle only if you drove another one before.
+He tells you about each of the large districts (Watson, Heywood, Pacifica and so on) and each vehicle of your own only once, the first time, and never again in that playthrough. For everything else just ask, wherever you are: "What can you tell me about Kabuki?" or "What do you know about this car?"
+
+He reports on a fight only if there were six opponents or more. To change that, set `report_min_down` in `reactions.json`.
 
 Changes apply after a few seconds, without a restart. Without Mod Settings, edit `volume` in `config.json` and the values in `reactions.json`. The menu does not show changes made in those files.
 

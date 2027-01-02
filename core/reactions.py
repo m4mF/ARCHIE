@@ -23,10 +23,9 @@ KINDS = {
     "ncpd_done":    (0, 3, 60, 7),
     "iconic":       (0, 1, 240, 6),   # may have to wait for the end of a fight
     "mind_words":   (0, 1, 60, 6),  # just before a conversation in which a wrong answer can cost a later job
-    "combat_start": (60, 0.5, 4, 4),
     "shard":        (0, 1, 120, 3),   # only the evidence of a scanner job (m4mF, 2026-12-28); any other one when asked
-    "district":     (120, 6, 30, 2),
-    "vehicle":      (60, 3, 20, 2),
+    "district":     (0, 6, 120, 2),   # only once each, see ONCE
+    "vehicle":      (0, 3, 120, 2),
     "own_job":      (0, 25, 600, -1),  # a quest about himself: after everything else, also after his memories
 }
 # New jobs of the game and new objectives get no remark (m4mF, 2026-12-27): that breaks the immersion. Asked, he knows them.
@@ -46,23 +45,24 @@ FIND = ("The operator has reached a place their job led them to, and your sensor
 # The objectives with which a conversation begins, in the English and the German game.
 CONVERSATION = re.compile(r"\W*(?:(?:talk|speak) (?:to|with)|discuss|confront|(?:sprich|rede|sprechen|reden)\b.* mit"
                           r"|unterhalte? dich|besprich|konfrontiere?)\b", re.I)
-# Not said while the tracked job tells a story. What stays: the health warning, the advice to mind the answers, the
+# Reports on fights and takedowns are not given while the tracked job tells a story. What stays: the health warning, the advice to mind the answers, the
 # special finds, gigs and scanner jobs that end, another district, the vehicle, and the report on a race.
-STORY_SILENT = {"combat_start"}  # and the reports on fights and takedowns
 STORY_TYPES = {"MainQuest", "SideQuest", "MinorQuest"}
 SCANNER_DONE = ("job_done", "ncpd_done")  # may wait for the evidence shard, see _hold_for_shard
 SHARD_BEFORE_S = 5    # a shard opened this long before the end of the job was already the evidence
 AFTER_SHARD_S = 300   # the job is still acknowledged this long after its shard, which may be read aloud
 TO_DO = {"own_job", "mind_words"}  # about what comes next
-PASSING = ("district", "vehicle", "combat_start")  # dropped while he has something longer to say (m4mF, 2026-12-27)
+ONCE = ("district", "vehicle")  # once per playthrough for each district and each vehicle of V's own, otherwise only when asked (m4mF, 2027-01-02)
+PASSING = ONCE  # dropped while he has something longer to say (m4mF, 2026-12-27)
 ALWAYS = ("job_failed", "job_done", "ncpd_done")  # not held back by min_gap_s
 DEFAULTS = {
     "enabled": True,
     "combat_end": True,          # report after a fight
     "stealth_end": True,         # report after takedowns that never led to a fight
+    "report_min_down": 6,        # neither of them with fewer opponents (m4mF, 2027-01-02). A race always gets its report
     "low_health": True,
     "welcome_back": True,        # greeting after loading, once per run, see greeting.py
-    "quiet_story_jobs": True,    # only the essentials while V follows a job with a story, see STORY_SILENT
+    "quiet_story_jobs": True,    # only the essentials while V follows a job with a story, reports only outside of it
     "quiet_scenes": True,        # no remarks in certain story scenes, see quiet_scenes.py
     "johnny": True,              # his thoughts after a conversation between V and Johnny, see johnny.py
     "shard_auto_read": False,    # read every shard aloud at once
@@ -125,7 +125,8 @@ class Reactor:
     memory waits to be announced. settling() is True until his awakening is over: not a word about what V has to do.
     talking() is True while somebody speaks, also outside of scenes: he does not begin to speak then, except in a fight.
     johnny() is True while Johnny speaks: he does not begin then, not even in a fight.
-    other_vehicle(record) is True if V drove another vehicle before that one, see LastVehicle in vehicles.py.
+    is_new(kind, key) is True if he has never said anything about that district or vehicle of V's (ONCE), remember(kind, key) is
+    called once he has. fought(fight) gets every fight that is no race, whether he reports it or not.
     story_job(title) is True for jobs that tell a story: he keeps to the essentials while V follows one.
     sensitive(title) is True for jobs in which V should mind the answers in conversations.
     """
@@ -134,7 +135,8 @@ class Reactor:
                  story=lambda: False, read_shard=lambda: None, allows=lambda function: True, waking=lambda: False,
                  recalling=lambda: False, settling=lambda: False, sensitive=lambda title: False,
                  talking=lambda: False, johnny=lambda: False, absorbed=lambda: False,
-                 story_job=lambda title: False, flashback=lambda: False, other_vehicle=lambda record: True):
+                 story_job=lambda title: False, flashback=lambda: False, is_new=lambda kind, key: True,
+                 remember=lambda kind, key: None, fought=lambda fight: None):
         self.facts, self.warn, self.report, self.remark = facts, warn, report, remark
         self.clock, self.story, self.read_shard = clock, story, read_shard
         self.waking, self.recalling, self.settling = waking, recalling, settling
@@ -148,7 +150,7 @@ class Reactor:
         self.sensitive, self.talking = sensitive, talking
         self.johnny, self.story_job = johnny, story_job
         self.flashback = flashback  # V is Johnny in a memory: not a word, and nothing of it is noted
-        self.other_vehicle = other_vehicle
+        self.is_new, self.remember, self.fought = is_new, remember, fought
         self.absorbed = absorbed  # he has something longer to say, see johnny.py
         self.story_titles = set()  # jobs the game itself reported as main or side jobs
         self.minded = set()       # the same for the advice to mind the answers, by title of the job
@@ -194,7 +196,7 @@ class Reactor:
         self.evidence = False    # the waiting shard remark belongs to that job and goes first
         self.district = self.vehicle = self.objective = self.quest = None  # None = not known yet
         self.driving = None      # record id of the vehicle V drives
-        self.district_told = None  # the last large district he announced, or the one in which V started
+        self.telling = {}        # kind of ONCE -> what he is about to speak of
         self.race_since = None   # an objective about a running race came up
         self.ride_s = 0.0        # how long V sat in a vehicle during this fight
         self.fight_race = False
@@ -214,6 +216,8 @@ class Reactor:
         if kind == "shard":  # no setting of its own any more, it belongs to the scanner job
             return 0 if self.allows(kind) else None
         value = self.s.get(kind) if self.allows(kind) else None
+        if kind in ONCE:  # on or off. A number comes from before 0.81a, when these had a distance
+            return None if value is None or value is False else 0
         if value is True:
             return KINDS[kind][0]
         if value is None or value is False or not isinstance(value, (int, float)):
@@ -222,6 +226,19 @@ class Reactor:
 
     def _on(self, kind):
         return self.s[kind] is not False and self.s[kind] is not None and self.allows(kind)
+
+    def _subject(self, kind):
+        return self.district if kind == "district" else self.driving
+
+    def said_once(self, kind):
+        """He really speaks of it now: never again by himself. Until then the next visit or ride is as good as the first."""
+        with self.lock:
+            key = self.telling.pop(kind, None)
+        if key:
+            self.remember(kind, key)
+
+    def _many(self, fight):
+        return fight["down"] + fight["wrecked"] >= max(1, self.s["report_min_down"])
 
     def _report_due(self, kind, now):
         """A report may have a minimum distance as well: true or 0 = every time."""
@@ -330,33 +347,28 @@ class Reactor:
                     self._expect_shard("ncpd_done", now)
 
     def _district(self, place, now):
-        """Only another of the large districts is news: not a room, not the way back out of it, and not the next quarter
-        either. The door of the El Coyote Cojo is in Vista del Rey, a few steps on begins The Glen (m4mF, 2026-12-31)."""
+        """Only one of the large districts is worth a word, and each only once: not a room, not the next quarter. The door of the
+        El Coyote Cojo is in Vista del Rey, a few steps on begins The Glen (m4mF, 2026-12-31)."""
         if not place:
             return
         area = "Dogtown" if "Dogtown" in place else place[0]  # Dogtown is a world of its own, even if it lies in Pacifica
         before, self.district = self.district, area
-        if before is None:
-            self.district_told = area
-        elif area == self.district_told:
-            self.waiting.pop("district", None)  # back before he came to mention the other one
-        elif area != before:
-            self._queue("district", f"The operator just entered this part of Night City: {', '.join(place)}. "
-                                    "Mention it by name.", now)
+        if before is None or area == before:
+            return
+        self.waiting.pop("district", None)
+        self._queue("district", f"The operator just entered this part of Night City: {', '.join(place)}. You have never said anything "
+                                "about it before. The operator may know it well.", now)
 
     def _driving(self, payload, known, now):
-        """Only another vehicle than the last one is news, and only one V drives, not a lift in somebody else's.
-        known: False if this is where V already was when the save was loaded."""
+        """Only a vehicle of V's own, each once, and only if V drives it. known: False if this is where V already was when the save
+        was loaded."""
         record, before = payload.get("record_id"), self.driving
         if payload and payload.get("role") not in (None, "driver"):
             record = None
         self.driving = record = record if isinstance(record, str) and record else None
-        if record == before:
-            return
-        if before:  # noted again: right after loading it was not certain yet which playthrough this is
-            self.other_vehicle(before)
-        if record and known and self.other_vehicle(record):
-            self._queue("vehicle", "The operator just got into the vehicle named in the CONTEXT.", now)
+        if record and record != before and known:
+            self._queue("vehicle", "The operator is at the wheel of one of their own vehicles, named in the CONTEXT. You have never said "
+                                   "anything about it before. The operator may know it well.", now)
 
     def _in_story_job(self):
         title = clean(self.facts.get("ACTIVE_QUEST").get("quest_title"))
@@ -492,7 +504,6 @@ class Reactor:
                 self.lost = 0.0
                 self.pending = None
                 self.ride_s, self.fight_race = 0.0, self._racing(now)
-                self._queue("combat_start", self._fight_event(), now)
             self.fight_quiet = None
         elif in_combat is False and self.fight_start is not None and self.fight_quiet is None:
             self.fight_quiet = now
@@ -519,16 +530,6 @@ class Reactor:
         late, percent = self._count_defeats(), self._percent()  # defeats since the last of the fights
         return dict(self.race, now=None if percent is None else round(percent),
                     **{key: self.race[key] + late[key] for key in late})
-
-    def _fight_event(self):
-        if self.fight_race:
-            return ("Hostilities just broke out while the operator is in a vehicle in the middle of a race. "
-                    "Comment on it as part of the race, not as a street fight. You do not know the "
-                    "operator's position, who the others are or who started it.")
-        if self.vehicle:
-            return ("A fight just started while the operator is in a vehicle. You do not know with whom or "
-                    "how many. Only call it a chase if the tracked job or objective says so.")
-        return "A fight just started. You do not know with whom or how many."
 
     def _ride(self, now):
         """Runs on every tick: how much of the fight happened in a vehicle."""
@@ -581,9 +582,11 @@ class Reactor:
                 self.pending = self.race = None
                 self.defeats, self.wrecks = [], []  # no report will come, so nothing waits for one
                 return
+            if fight and fight["setting"] != "race":
+                self.fought(fight)
             if fight and fight["setting"] == "race":
                 self._add_to_race(fight)
-            elif fight and self._report_due("combat_end", now) and not self._in_story_job():
+            elif fight and self._many(fight) and self._report_due("combat_end", now) and not self._in_story_job():
                 self.pending = (fight, now)
             if self.race and self.fight_start is None and not self.pending and not self._racing(now):
                 self.pending, self.race = (self._race_result(), now), None
@@ -635,7 +638,7 @@ class Reactor:
         for kind in order:
             event, ready, _ = self.waiting[kind]
             evidence = hold and self.evidence and kind == "shard"
-            if hold and not evidence and kind not in ("combat_start", "job_failed"):
+            if hold and not evidence and kind != "job_failed":
                 continue
             if kind in TO_DO and self.settling():
                 continue
@@ -647,19 +650,19 @@ class Reactor:
             if gap is None:
                 del self.waiting[kind]
                 continue
-            if now < ready or fighting != (kind == "combat_start"):
+            if now < ready or fighting:
                 continue
             if (now - self.last_kind.get(kind, float("-inf")) < gap and not evidence
-                    or kind in STORY_SILENT and not evidence and self._in_story_job()):
+                    or kind in ONCE and not self.is_new(kind, self._subject(kind))):
                 del self.waiting[kind]
                 continue
             if kind not in (*ALWAYS, "mind_words") and not evidence and now - self.last_remark < self.s["min_gap_s"]:
                 continue  # may still fit before it expires
+            if kind in ONCE:
+                self.telling[kind] = self._subject(kind)
             if self.remark("evidence" if evidence else kind, event):
                 self.last_kind[kind] = self.last_remark = now
                 del self.waiting[kind]
-                if kind == "district":
-                    self.district_told = self.district
                 if kind == "mind_words":
                     self.minded.add(self.quest)
                 if kind == "iconic":
@@ -690,7 +693,7 @@ class Reactor:
             return False
         defeats, wrecks = self.defeats, self.wrecks
         counts = self._count_defeats()
-        if not counts["down"] or self._in_story_job():  # only the people in a vehicle that was blown up
+        if not self._many(counts) or self._in_story_job():  # with none at all: only the people in a vehicle that was blown up
             return False
         if self.report(dict(counts, stealth=True)):
             return True
@@ -705,8 +708,10 @@ class Reactor:
         driving = self.ride_s >= lasted / 2
         setting = "race" if driving and self.fight_race else "vehicle" if driving else "foot"
         self.fight_start = self.fight_quiet = None
-        self.waiting.pop("combat_start", None)
-        if not self._on("combat_end") or lasted < self.s["combat_min_s"]:
+        if not self._on("combat_end"):
+            self._count_defeats()  # switched off, so nobody takes them for silent ones afterwards
+            return None
+        if lasted < self.s["combat_min_s"]:
             return None
         return {"setting": setting, "seconds": round(lasted), "lowest": round(lowest), "lost": round(self.lost),
                 "now": None if percent is None else round(percent), **self._count_defeats()}

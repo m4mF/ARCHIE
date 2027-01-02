@@ -1,4 +1,4 @@
-# A.R.C.H.I.E. 0.80a (nur CPU)
+# A.R.C.H.I.E. 0.81a (nur CPU)
 
 **[WIP] Frühe Alpha für Tester. Diese Anleitung enthält Spoiler zu seiner Geschichte und zum Spiel.**
 
@@ -30,7 +30,7 @@ Du brauchst keine Erfahrung mit Mods und keine Administratorrechte. Nur wenn Vis
 | ArchiveXL | 1.29.5 | 1.28.13 | empfohlen, für seine Quests und Handy-Nachrichten |
 | Mod Settings | 0.2.39 | 0.2.38 | empfohlen, für die Einstellungen im Spiel |
 
-**Mit Vortex oder Mod Organizer 2** prüft das Setup nur und installiert keine Mods. Es schaltet lediglich DeepBide-Telemetry ein, das ab Werk aus ist. Was fehlt, installierst du im Mod-Manager, auch seine eigene Mod `Archie_v0.80a.zip` („Datei zeigen“ markiert sie). Steht noch eine ältere im Mod-Manager, zum Beispiel `ARCHIE_CYBERVISION_MO2`, dort entfernen. Bei Mod Organizer zählt, was im gewählten Profil eingeschaltet ist.
+**Mit Vortex oder Mod Organizer 2** prüft das Setup nur und installiert keine Mods. Es schaltet lediglich DeepBide-Telemetry ein, das ab Werk aus ist. Was fehlt, installierst du im Mod-Manager, auch seine eigene Mod `Archie_v0.81a.zip` („Datei zeigen“ markiert sie). Steht noch eine ältere im Mod-Manager, zum Beispiel `ARCHIE_CYBERVISION_MO2`, dort entfernen. Bei Mod Organizer zählt, was im gewählten Profil eingeschaltet ist.
 
 **REDmod**, der kostenlose DLC, wird nicht gebraucht. Ist er aus, lass ihn aus. Ist er an, kann er an bleiben: Laut der Mod-Seite von redscript vertragen sich beide, sobald RED4ext installiert ist. A.R.C.H.I.E. zusammen mit REDmod ist noch nicht getestet.
 
@@ -102,7 +102,7 @@ In `config.json` stehen die Tasten unter `key_talk`, `key_stop`, `key_pause`, `k
 Ab Mod 0.07a startet A.R.C.H.I.E. von selbst, sobald Cyberpunk mit aktiver Mod startet, und beendet sich mit dem Spiel.
 
 1. `SETUP.bat` merkt sich diesen Ordner in `%LOCALAPPDATA%\ARCHIE\core-path.txt`. Nach einem Umzug des Ordners `SETUP.bat` dort nochmal starten.
-2. `Archie_v0.80a.zip` in Mod Organizer installieren und das Spiel wie immer starten. RED4ext muss aktiv sein.
+2. `Archie_v0.81a.zip` in Mod Organizer installieren und das Spiel wie immer starten. RED4ext muss aktiv sein.
 
 - Das Fenster öffnet sich minimiert in der Taskleiste. Läuft A.R.C.H.I.E. schon, startet kein zweiter. Von Hand gestartet bleibt er nach dem Spiel offen.
 - Fehlt A.R.C.H.I.E. oder scheitert sein Start, läuft das Spiel normal weiter. Der Grund steht in `%LOCALAPPDATA%\ARCHIE\launcher.log`.
@@ -111,7 +111,7 @@ Ab Mod 0.07a startet A.R.C.H.I.E. von selbst, sobald Cyberpunk mit aktiver Mod s
 
 ## Von sich aus reagieren (DeepBide)
 
-A.R.C.H.I.E. meldet sich selbst: bei weniger als 50 % Gesundheit im Kampf (sofort, mit Vorrang), nach jedem Kampf mit einer kurzen Bilanz (Dauer, tiefste Gesundheit, aktueller Stand) und beim Betreten eines neuen Stadtteils. Ausserdem kennt er im Gespräch Gesundheit, Ort und aktuellen Auftrag.
+A.R.C.H.I.E. meldet sich selbst: bei weniger als 50 % Gesundheit im Kampf (sofort, mit Vorrang), nach einem Kampf mit sechs oder mehr Gegnern mit einer kurzen Bilanz (Dauer, tiefste Gesundheit, aktueller Stand), beim ersten Betreten eines großen Stadtteils und bei der ersten Fahrt mit einem eigenen Fahrzeug. Ausserdem kennt er im Gespräch Gesundheit, Ort und aktuellen Auftrag.
 
 1. In Mod Organizer installieren und aktivieren (Spielversion 2.5): **DeepBide-RedSocket 0.5.2** und **DeepBide-Telemetry 1.2.0**. Die Versionen 0.5.3 und 2.0.0 sind für Patch 2.51. Ein altes, originales RedSocket darf nicht gleichzeitig aktiv sein.
 2. Bei geschlossenem Spiel `SETUP.bat` starten (oder nur diesen Schritt: `.\START_ARCHIE_CORE.bat --setup-deepbide`). Das prüft beide Mods und schaltet Telemetry ein (ab Werk ist es aus). Die Daten bleiben auf dem PC, nur Kontext für Antworten geht an Gemini.
@@ -144,7 +144,7 @@ Eine Seite mit allen Aufträgen, Gigs, Cyberpsychos und Fahrzeugen, erledigt und
 - Unabhängig von der Route, ohne Gemini-Schlüssel, ohne Internet, ab der ersten Minute. Die Seite ist nur auf diesem PC erreichbar: `http://127.0.0.1:8765/`, bei belegtem Port der nächste freie (steht im Kern-Protokoll).
 - Hinweise stehen nur bei Aufträgen, die gerade aktiv sind.
 - Deutsch, wenn die Untertitel im Spiel deutsch sind. Die Namen der Aufträge bleiben englisch.
-- **Warnung (ab 0.64a):** Jeder neue Spielstand wird geprüft. Rot „Endgültig verloren“: fehlgeschlagen oder durch einen anderen Auftrag versperrt, A.R.C.H.I.E. sagt es zusätzlich einmal in einem ruhigen Moment. „Jetzt erledigen“ (ab 0.80a): Der laufende Auftrag führt ohne Pause in einen, der einen anderen versperrt (Disasterpiece, I've Seen That Face Before, With a Little Help from My Friends), noch kannst du umkehren. Gelb „Bitte prüfen“: Ein Folgeauftrag bleibt seit Stunden aus, oder die Guides widersprechen sich. Dazu steht jeweils der letzte Spielstand davor.
+- **Warnung (ab 0.64a):** Jeder neue Spielstand wird geprüft. Rot „Endgültig verloren“: fehlgeschlagen oder durch einen anderen Auftrag versperrt, A.R.C.H.I.E. sagt es zusätzlich einmal in einem ruhigen Moment. „Jetzt erledigen“ (ab 0.80a): Der laufende Auftrag führt ohne Pause in einen, der einen anderen versperrt (Disasterpiece, I've Seen That Face Before, With a Little Help from My Friends), noch kannst du umkehren. Bei Love Rollercoaster ist die Tür zu Judys Wohnung am Ende von Disasterpiece die letzte Gelegenheit (ab 0.81a). Solange du davorstehst, bleibt es bei „Jetzt erledigen“, und A.R.C.H.I.E. sagt es dort noch einmal. Erst wenn Double Life vorbei ist, gilt der Auftrag als verloren. Gelb „Bitte prüfen“: Ein Folgeauftrag bleibt seit Stunden aus, oder die Guides widersprechen sich. Dazu steht jeweils der letzte Spielstand davor.
 - Weil das Spiel seine Autosaves überschreibt, liegen Kopien der wichtigen Spielstände in `save-copies` (je etwa 2 MB, nicht mehr gebrauchte werden gelöscht). Zurückholen: den ganzen Ordner, etwa `ManualSave-900`, nach `Gespeicherte Spiele\CD Projekt Red\Cyberpunk 2077` kopieren und im Spiel laden.
 - Regeln und Quellen: `ncc/data/lock_rules.json`. Sie stammen aus Guides, sind nicht im Spiel nachgeprüft und decken nicht jede Entscheidung ab.
 - Im exklusiven Vollbild kann das Spiel beim Öffnen des Browsers minimiert werden, im randlosen Fenster nicht.
@@ -155,20 +155,17 @@ Eine Seite mit allen Aufträgen, Gigs, Cyberpsychos und Fahrzeugen, erledigt und
 Mit der Mod Mod Settings (freiwillig, braucht ArchiveXL) und der A.R.C.H.I.E.-Mod ab 0.10a: Mod Settings > A.R.C.H.I.E.
 
 - **Stimme:** Lautstärke von 0 bis 150 %.
-- **Kommentare:** alle Kommentare an/aus, Pause zwischen zwei Kommentaren, Rat für Gespräche und Gedanken zu Johnny an/aus. Wie oft er sich meldet, stellst du mit vier Stufen ein (ab Mod 0.56a):
+- **Kommentare:** alle Kommentare an/aus, Pause zwischen zwei Kommentaren, Stadtteile an/aus, Fahrzeuge an/aus (beide ab Mod 0.81a), Rat für Gespräche und Gedanken zu Johnny an/aus. Wie oft er sich meldet, stellst du mit vier Stufen ein (ab Mod 0.56a):
 
 | Zeile | Selten, höchstens alle | Normal, höchstens alle | Immer | ab Werk |
 |---|---|---|---|---|
 | Warnung bei wenig Gesundheit | 2 Minuten | 30 Sekunden | jedes Mal | Normal |
-| Kämpfe: Bemerkung zu Beginn | 10 Minuten | 1 Minute | jedes Mal | Normal |
-| Kämpfe: Bericht danach, auch nach lautlosen Ausschaltungen | 5 Minuten | jedes Mal | jedes Mal | Normal |
+| Kämpfe: Bericht ab sechs Gegnern, auch nach lautlosen Ausschaltungen | 5 Minuten | jedes Mal | jedes Mal | Normal |
 | Aufträge: geschafft, gescheitert, NCPD (jedes für sich) | 10 Minuten | 2 Minuten | jedes Mal | Immer |
 | Besondere Funde | 10 Minuten | 2 Minuten | jedes Mal | Immer |
-| Stadt und Fahrzeuge: Stadtteil | 10 Minuten | 2 Minuten | jedes Mal | Normal |
-| Stadt und Fahrzeuge: Fahrzeug | 10 Minuten | 1 Minute | jedes Mal | Normal |
 
 - „Aus“ schaltet die ganze Zeile ab. Feinere Werte für jede einzelne Art stehen in `reactions.json`, siehe unten.
-- **Update von einer älteren Version:** Tasten, Lautstärke, Schalter und Route bleiben. Was du früher bei den Abständen gewählt hast, gilt weiter, bis du die neue Zeile änderst. Sie zeigt zuerst ihren Wert ab Werk.
+- **Update von einer älteren Version:** Tasten, Lautstärke, Schalter und Route bleiben. Was du früher bei den Abständen gewählt hast, gilt weiter, bis du die neue Zeile änderst. Sie zeigt zuerst ihren Wert ab Werk. Hattest du „Stadt und Fahrzeuge“ auf „Aus“, bleiben beide aus, bis du die neuen Zeilen umschaltest.
 - „Read shards aloud at once“ gibt es im Menü nicht mehr. War es dort an, schaltet das Update es aus. Wer es will, setzt `shard_auto_read` in `reactions.json`.
 - Nach dem Übernehmen gilt es nach wenigen Sekunden, ohne Neustart.
 - Das Menü zeigt am Anfang die Standardwerte, nicht das, was in `config.json` und `reactions.json` steht. Deine Werte dort bleiben, bis du die jeweilige Zeile im Menü änderst. Willst du genau den angezeigten Wert, stell kurz einen anderen ein, übernimm ihn, warte ein paar Sekunden und stell dann zurück.
@@ -181,24 +178,25 @@ Eine Zahl ist der Mindestabstand in Sekunden für diese Art, `0` heißt jedes Ma
 | --- | --- |
 | `low_health` | unter 50 % Gesundheit im Kampf |
 | `low_health_cooldown_s` | Sekunden bis zur nächsten Gesundheitswarnung, ohne Eintrag 30 |
-| `combat_start`, `combat_end` | Kampf beginnt, Bilanz danach |
+| `combat_end` | Bilanz nach einem Kampf, ab `report_min_down` Gegnern. Zum Beginn eines Kampfes sagt er nichts mehr |
+| `report_min_down` | so viele Gegner müssen es für eine Bilanz sein, zerstörte Fahrzeuge zählen mit. Ohne Eintrag 6. Gilt auch für `stealth_end`, nicht für Rennen. Alle Kämpfe stehen weiter in seinem Tagebuch |
 | | Im Rennen gibt es nur eine Bilanz über alle Zusammenstöße, sobald es vorbei ist. Ab Mod 0.06a mit der Zahl der Autos, die du zerstört hast |
 | `stealth_end` | Bilanz nach lautlosen Ausschaltungen, sobald 25 Sekunden keine neue dazukommt |
 | `job_done`, `job_failed` | Auftrag geschafft, gescheitert. Neue Aufträge und Ziele sagt er nicht von selbst an, nur auf Nachfrage |
 | `ncpd_done` | NCPD-Einsatz erledigt |
 | `iconic` | du kommst am Ziel eines Auftrags an, und dort gibt es ein Iconic (ab Mod 0.24a). Er sagt nur, dass etwas Besonderes in der Nähe ist, nicht was oder wo. Einmal pro Fundort, bis er neu startet |
-| `district`, `vehicle` | neuer Stadtteil (nur die großen wie Watson oder Heywood; Viertel wie The Glen, Räume und Gebäude zählen nicht), anderes Fahrzeug als zuletzt (dasselbe noch einmal zählt nicht, auch nach einem Neustart, Mitfahren auch nicht) |
+| `district`, `vehicle` | `true` oder `false`. Jeder große Stadtteil (Watson, Heywood und so weiter, nicht ihre Viertel) und jedes eigene Fahrzeug einmal pro Durchgang, beim ersten Mal und dafür ausführlicher. Gemerkt in `logs/first-times.json`, also auch nach einem Neustart. Gestohlene Wagen und Mitfahren zählen nicht. Alles andere auf Nachfrage, siehe „Orte und Fahrzeuge“ |
 | `welcome_back` | Begrüßung nach dem Laden, siehe unten |
 | `shard_auto_read` | `true` liest jeden geöffneten Splitter sofort vor |
 | `mind_words` | Rat, auf die eigenen Antworten zu achten: einmal pro Auftrag, in dem ein Gespräch etwas verbauen kann, und erst, wenn das Ziel ein Gespräch ist („Talk to ...“). Er verrät nicht, worum es geht. `false` = aus, auch bei der Frage nach dem nächsten Auftrag (im Menü: „Rat für Gespräche“) |
 | `ncpd_shard_wait_s` | nach einem NCPD-Einsatz so viele Sekunden (20) auf den Splitter warten: erst kommentiert er den Inhalt, dann meldet er den Abschluss. 0 = nicht warten |
 | `min_gap_s` | Mindestabstand zwischen zwei beliebigen Kommentaren |
-| `quiet_story_jobs` | `true` (auch ohne Eintrag): Solange du einen Auftrag mit Story verfolgst (Haupt- und Nebenaufträge), sagt er von selbst nur das Nötigste. Es entfallen Bemerkungen zum Ende des Auftrags und zum Kampfbeginn sowie die Bilanz nach Kämpfen. Es bleiben: Gesundheitswarnung, Rat zu den Antworten, Iconics, Gigs geschafft/gescheitert, neuer Stadtteil, Fahrzeuge, die Bilanz eines Rennens, NCPD-Einsätze und seine Erinnerungen. Gigs, Cyberpsychos und Scanner-Aufträge gelten nicht als Story. `false` = aus |
+| `quiet_story_jobs` | `true` (auch ohne Eintrag): Solange du einen Auftrag mit Story verfolgst (Haupt- und Nebenaufträge), sagt er von selbst nur das Nötigste. Es entfallen Bemerkungen zum Ende des Auftrags sowie die Bilanz nach Kämpfen. Es bleiben: Gesundheitswarnung, Rat zu den Antworten, Iconics, Gigs geschafft/gescheitert, neuer Stadtteil, Fahrzeuge, die Bilanz eines Rennens, NCPD-Einsätze und seine Erinnerungen. Gigs, Cyberpsychos und Scanner-Aufträge gelten nicht als Story. `false` = aus |
 | `quiet_scenes` | Ruhe in bestimmten Story-Szenen: von selbst sagt er nichts vom Ende von „The Beast in Me: The Big Race“ bis „The Beast in Me“ abgeschlossen ist. Fragen beantwortet er, und im Kampf warnt er bei wenig Gesundheit. Verfolgst du 5 Minuten einen anderen Auftrag oder dauert es über eine Stunde Spielzeit, redet er wieder. Erkannt an den Auftragsnamen im englischen und deutschen Spiel. `false` = aus |
 | | In Johnnys Erinnerungen („Never Fade Away“) gibt es A.R.C.H.I.E. nicht: kein Kommentar, keine Gesundheitswarnung, keine Antwort. Danach holt er nichts nach. Nicht abschaltbar. Sicher erkannt ab Mod 0.45a, mit älteren am Namen des verfolgten Auftrags |
 | `enabled` | `false` schaltet alle Kommentare aus |
 
-Aufträge, NCPD, besiegte Gegner und die Ruhe in Story-Szenen und Telefonaten brauchen die A.R.C.H.I.E.-Mod ab 0.03a (aktuell: `Archie_v0.80a.zip`).
+Aufträge, NCPD, besiegte Gegner und die Ruhe in Story-Szenen und Telefonaten brauchen die A.R.C.H.I.E.-Mod ab 0.03a (aktuell: `Archie_v0.81a.zip`).
 
 ### Begrüßung nach dem Laden
 
@@ -294,9 +292,17 @@ Außerdem führt er in `logs/diary.json` ein kleines Tagebuch über abgeschlosse
 
 Nach deinen Fahrzeugen kannst du ab der A.R.C.H.I.E.-Mod 0.04a fragen, zum Beispiel „Welches Auto soll ich als Nächstes nehmen?“. Die Mod liest dafür nur die Liste aus dem Fahrzeugmenü des Spiels.
 
+### Orte und Fahrzeuge
+
+Ab 0.81a beantwortet er ausführlich, was er über einen Ort oder ein Fahrzeug weiß, egal wo du gerade bist: „Was kannst du mir über Kabuki sagen?“, „Was weißt du über dieses Viertel?“, „Was weißt du über meinen Quadra?“. Seine Fakten stehen in `lore/places.json` und lassen sich dort ergänzen.
+
+### Gedanken zu Johnny
+
+Ab 0.81a kündigt er nach einem wichtigen Gespräch zwischen V und Johnny nur an, dass er sich Gedanken gemacht hat. Hören kannst du sie mit „Erzähl“ oder „Was denkst du darüber?“, oder zehn Minuten lang mit **Num -**. Hast du danach einen Splitter geöffnet, gehört die Taste wieder dem Splitter. Nach bloßem Geplänkel sagt er nichts. Das erste belauschte Gespräch und die beiden im Motel bleiben, wie sie waren.
+
 ### Letzter Splitter: Zusammenfassung oder ganzer Text
 
-Von selbst sagt er zu Splittern nichts, außer zum Beweis-Splitter eines gerade erledigten NCPD-Einsatzes. **Num -** (ab Mod 0.51a auch im Spielmenü änderbar) fasst den zuletzt geöffneten Splitter kurz zusammen, auch wenn sein Fenster längst zu ist. Noch einmal drücken: Er liest den ganz vor, über den er gerade spricht oder zuletzt gesprochen hat, und macht danach mit den wartenden weiter. Während er vorliest, tut die Taste nichts. Ein neuer Splitter beginnt wieder mit der Zusammenfassung. Öffnest du einen, während er noch über den vorigen spricht, hängt er ihn von selbst hinten an („And the next shard reads: ...“). Die Stopp-Taste bricht alles ab. Per Stimme: „Fass mir den letzten Shard zusammen“ oder „Lies mir das vor“.
+Von selbst sagt er zu Splittern nichts, außer zum Beweis-Splitter eines gerade erledigten NCPD-Einsatzes. **Num -** (ab Mod 0.51a auch im Spielmenü änderbar) fasst den zuletzt geöffneten Splitter in seinen eigenen Worten zusammen, je länger der Text, desto ausführlicher, auch wenn sein Fenster längst zu ist. Noch einmal drücken: Er liest den ganz vor, über den er gerade spricht oder zuletzt gesprochen hat, und macht danach mit den wartenden weiter. Während er vorliest, tut die Taste nichts. Ein neuer Splitter beginnt wieder mit der Zusammenfassung. Öffnest du einen, während er noch über den vorigen spricht, hängt er ihn von selbst hinten an („And the next shard reads: ...“). Die Stopp-Taste bricht alles ab. Per Stimme: „Fass mir den letzten Shard zusammen“ oder „Lies mir das vor“.
 
 Eine Zusammenfassung kostet eine Gemini-Anfrage je Splitter, Vorlesen keine. Sehr kurze Splitter (bis 25 Wörter) liest er gleich vor, ohne Gemini-Schlüssel jeden.
 

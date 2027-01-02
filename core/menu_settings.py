@@ -12,15 +12,14 @@ import logging
 OFF, RARE, NORMAL, ALWAYS = range(4)
 LEVELS = {
     "level_health": {"low_health": (False, 120, 30, 0)},
-    "level_fights": {"combat_start": (False, 600, 60, 0), "combat_end": (False, 300, 0, 0), "stealth_end": (False, 300, 0, 0)},
+    "level_fights": {"combat_end": (False, 300, 0, 0), "stealth_end": (False, 300, 0, 0)},
     "level_jobs": {"job_done": (False, 600, 120, 0), "job_failed": (False, 600, 120, 0), "ncpd_done": (False, 600, 120, 0)},
     "level_finds": {"iconic": (False, 600, 120, 0)},
-    "level_city": {"district": (False, 600, 120, 0), "vehicle": (False, 600, 60, 0)},
 }
 LEVEL_DEFAULTS = {  # what the menu shows before anybody has touched it, the same as in reactions.json
-    "level_health": NORMAL, "level_fights": NORMAL, "level_jobs": ALWAYS, "level_finds": ALWAYS, "level_city": NORMAL,
+    "level_health": NORMAL, "level_fights": NORMAL, "level_jobs": ALWAYS, "level_finds": ALWAYS,
 }
-SWITCHES = {"enabled": True, "mind_words": True, "johnny": True,
+SWITCHES = {"enabled": True, "district": True, "vehicle": True, "mind_words": True, "johnny": True,
             "story_progress": False, "tech_progress": False, "memories": False}
 # Try him out in full: what each switch writes into progression.json when it is on or off
 UNLOCKS = {
@@ -81,6 +80,13 @@ class MenuSettings:
             logging.info("Game menu | checklist = key, it no longer opens by itself when the game starts")
             self._remember()
             event = {name: value for name, value in event.items() if name != "checklist"}
+        # Up to 0.80a districts and vehicles shared a row with four levels. Whoever had it off keeps it off, although the new rows show
+        # "On" at first: nobody has chosen that. A change in one of them counts from then on.
+        moved = [name for name in ("district", "vehicle") if isinstance(event.get(name), bool)]
+        if moved and ("level_city" in self.seen or any(name in self.seen and not isinstance(self.seen[name], bool) for name in moved)):
+            self.seen.pop("level_city", None)
+            self.seen.update({name: event[name] for name in moved})
+            self._remember()
         new = {}
         for name in (*CHOICES, *NUMBERS, *SWITCHES, *LEVELS):
             value = value_of(name, event.get(name))

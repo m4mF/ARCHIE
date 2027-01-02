@@ -47,10 +47,12 @@ TEXTS = {
     "Shard": ("Last shard", "Letzter Splitter"),
     "Shard-Info": (
         "A.R.C.H.I.E. sums up the last shard you opened, also after you closed it. Press again and he reads all of it aloud. "
-        "Shards you open while he is still talking about one are added. \"Stop the answer\" ends it all. "
+        "Shards you open while he is still talking about one are added. If he has just offered you his thoughts on Johnny, the key gets you those. "
+        "\"Stop the answer\" ends it all. "
         "Keyboard or mouse only, no gamepad.",
         "A.R.C.H.I.E. fasst den zuletzt geöffneten Splitter zusammen, auch wenn du ihn schon geschlossen hast. Noch einmal "
         "drücken, und er liest ihn ganz vor. Öffnest du weitere, während er noch über einen spricht, hängt er sie an. "
+        "Hat er dir gerade seine Gedanken zu Johnny angeboten, bekommst du mit der Taste diese. "
         "\"Antwort abbrechen\" beendet alles. Nur Tastatur oder Maus, kein Gamepad."),
     "OpenList": ("Checklist in the browser", "Checkliste im Browser"),
     "OpenList-Info": (
@@ -80,12 +82,10 @@ TEXTS = {
         "Normal: höchstens alle 30 Sekunden. Selten: höchstens alle 2 Minuten."),
     "Fights": ("Fights", "Kämpfe"),
     "Fights-Info": (
-        "A short remark when a fight begins and a report after fights and silent takedowns. "
-        "Normal: every report, the remark at most once a minute. Rarely: a report at most every 5 minutes. "
-        "A race always gets its report, unless this is off.",
-        "Eine kurze Bemerkung zu Beginn eines Kampfes und ein Bericht nach Kämpfen und lautlosen Ausschaltungen. "
-        "Normal: jeder Bericht, die Bemerkung höchstens einmal pro Minute. Selten: ein Bericht höchstens alle 5 Minuten. "
-        "Nach einem Rennen berichtet er immer, außer hier steht \"Aus\"."),
+        "A report after fights and silent takedowns with 6 or more opponents. Normal and Always: every one of them. "
+        "Rarely: at most every 5 minutes. A race always gets its report, unless this is off.",
+        "Ein Bericht nach Kämpfen und lautlosen Ausschaltungen mit mindestens 6 Gegnern. Normal und Immer: nach jedem davon. "
+        "Selten: höchstens alle 5 Minuten. Nach einem Rennen berichtet er immer, außer hier steht \"Aus\"."),
     "Jobs": ("Jobs", "Aufträge"),
     "Jobs-Info": (
         "When you finish or fail a job or finish an NCPD scanner job. "
@@ -104,16 +104,22 @@ TEXTS = {
         "An: Er sagt dir ohne Spoiler, wann du in einem Auftrag auf deine Antworten achten solltest. Aus: Du spielst blind."),
     "Johnny": ("Thoughts on Johnny", "Gedanken zu Johnny"),
     "Johnny-Info": (
-        "After a real conversation between you and Johnny he tells you what he made of it. "
-        "Only once he has learned to hear Johnny, in Tapeworm.",
-        "Nach einem richtigen Gespräch zwischen dir und Johnny sagt er dir, was er davon hält. "
-        "Erst wenn er gelernt hat, Johnny zu hören, im Auftrag \"Tapeworm\"."),
-    "City": ("City and vehicles", "Stadt und Fahrzeuge"),
-    "City-Info": (
-        "When you enter another part of Night City or get into another vehicle than before. "
-        "Normal: districts at most every 2 minutes, vehicles at most once a minute. Rarely: each at most every 10 minutes.",
-        "Wenn du einen anderen Teil von Night City betrittst oder in ein anderes Fahrzeug als zuletzt steigst. "
-        "Normal: Stadtteile höchstens alle 2 Minuten, Fahrzeuge höchstens einmal pro Minute. Selten: beides höchstens alle 10 Minuten."),
+        "After a real conversation between you and Johnny he lets you know that he has thoughts on it. Ask him, or press the key "
+        "\"Last shard\", and he tells you. Only once he has learned to hear Johnny, in Tapeworm.",
+        "Nach einem richtigen Gespräch zwischen dir und Johnny sagt er dir, dass er sich Gedanken gemacht hat. Frag ihn oder drück die "
+        "Taste \"Letzter Splitter\", dann erzählt er sie dir. Erst wenn er gelernt hat, Johnny zu hören, im Auftrag \"Tapeworm\"."),
+    "Districts": ("Districts", "Stadtteile"),
+    "Districts-Info": (
+        "On: the first time you enter one of the large districts, he tells you something about it. Once for each district. "
+        "Ask him, and he tells you about any part of the city, whether this is on or off.",
+        "An: Wenn du einen der großen Stadtteile zum ersten Mal betrittst, erzählt er dir etwas darüber. Einmal für jeden Stadtteil. "
+        "Fragst du ihn, erzählt er dir von jedem Teil der Stadt, egal ob hier \"An\" oder \"Aus\" steht."),
+    "Vehicles": ("Your vehicles", "Deine Fahrzeuge"),
+    "Vehicles-Info": (
+        "On: the first time you drive one of your own vehicles, he tells you something about it. Once for each vehicle. "
+        "Ask him, and he tells you about it again, whether this is on or off.",
+        "An: Wenn du eines deiner eigenen Fahrzeuge zum ersten Mal fährst, erzählt er dir etwas darüber. Einmal für jedes Fahrzeug. "
+        "Fragst du ihn, erzählt er es dir wieder, egal ob hier \"An\" oder \"Aus\" steht."),
 
     # unlock from the start
     "Story": ("Story Progress", "Story-Fortschritt"),

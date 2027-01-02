@@ -11,6 +11,7 @@ import random
 import re
 import threading
 import time
+import zlib
 
 from telemetry import clean
 from vehicles import HASHED, readable
@@ -54,6 +55,16 @@ class Garage:
                 self.recent_path.write_text(json.dumps(self.recent), encoding="utf-8")
             except OSError:
                 pass  # remembered until the next restart
+
+    def label(self, record):
+        """What the game calls this vehicle if V owns it, otherwise None. "" = owned, but without a name."""
+        self.refresh()
+        hashed = HASHED.search(record or "")
+        for vehicle in self.vehicles:
+            name = vehicle["id"].encode()
+            if record == vehicle["id"] or hashed and len(name) == int(hashed[2], 16) and zlib.crc32(name) == int(hashed[1], 16):
+                return vehicle["label"]
+        return None
 
     def refresh(self):
         """Read the list again if the mod wrote a new one."""

@@ -122,9 +122,15 @@ SUMMARY_REQUEST = re.compile(
 RELIC_SHARD = re.compile(r"\b(?:sophisticated chatbots|fortgeschrittenen Chatbots)\b", re.I)
 CHATBOT = re.compile(r"\bchat\W?bots?\b", re.I)
 SHARD_WORD = re.compile(r"\b(?:shards?|splitters?|chip)\b", re.I)
+DOOR_EVERY_S, DOOR_MAX_S = 5, 600  # how often he looks whether V is at the last door, and how long it is worth saying
 NEXT_SHARD_LINES = ("And the next shard reads:", "The next shard, in short:", "On to the next shard, Sir:")
 NEXT_SHARD_PAUSE_S = 0.8
 NEXT_SHARD = "And the next shard, please."  # in the request and in his memory of the conversation
+# The same for the technical data of the Relic 2.0 prototype: its project code and the version of Soulkiller, alike in every language
+PROTOTYPE_SHARD = re.compile(r"\bM-AH-76\b|\b2\.311\.8\b")
+PROTOTYPE = re.compile(r"\b(?:relic|protot[iy]p\w*)\b", re.I)
+CRASHED = re.compile(r"\b(?:crash\w*|cause|abst[u\u00fc]rz\w*|abgest[u\u00fc]rzt\w*|ursache|versag\w*|fail\w*|ausf[a\u00e4]ll\w*|ausgefallen)\b", re.I)
+LONG_TOKENS = 1500        # for what may be longer than two sentences, English and German together
 SHORT_SHARD_WORDS = 25    # read out as it is, a summary would not be shorter
 SHARD_MAX_CHARS = 8000    # of a shard go into the request
 NO_RAM_LINES = (
@@ -268,7 +274,10 @@ class ShardPart:
 class Archie:
     summed_up = None   # the ShardPart of the last summary: once it was heard, the key reads that shard aloud
     shard_parts = ()
-    chatbot_said = False  # his remark on the shard about the Relic
+    chatbot_said = prototype_said = False  # his remarks on two shards about the Relic
+    knowledge = None
+    door_since = None  # V may stand at the door behind which a job is lost, see _last_chance()
+    door_looked, door_victim = float("-inf"), None
     LONG_HOLD_S = 180  # his thoughts on Johnny: they are worth waiting for the end of a call
     CALM_S = 3         # and nobody has spoken for so long before he goes on
     CALL_SILENCE_S = 20  # a call may stay open for a whole mission: after so long without a word a memory comes back in it
@@ -295,6 +304,7 @@ class Archie:
         from diary import Diary
         from game_state import GameState
         from garage import Garage
+        from knowledge import Firsts, Knowledge
         from landfill import Landfill
         from job_advice import JobAdvice
         from johnny import JohnnyThoughts
@@ -309,7 +319,7 @@ class Archie:
         from book_scene import BookScene
         from reactions import Reactor, SettingsFile
         from telemetry import GameFacts, TelemetryServer
-        from vehicles import LastVehicle, VehicleNames
+        from vehicles import VehicleNames
         from llm_gemini import GeminiLLM, NO_KEY
         from speech import PocketVoice, load_recognizer
         from subtitles import Subtitles
@@ -370,6 +380,9 @@ class Archie:
         self.budget = GeminiBudget(HERE / "logs" / "gemini-usage.json", config["spontaneous_daily_max"])
         logging.info("Gemini | %d requests today, %d of them for his own comments (at most %d)",
                      self.budget.total, self.budget.spontaneous, self.budget.spontaneous_max)
+        self.knowledge = Knowledge(HERE / "lore" / "places.json")
+        self.firsts = Firsts(HERE / "logs" / "first-times.json",
+                             lambda: "route" if self.only_completionist() else self.progression.playthrough[0])
         self.reaction_settings = SettingsFile(HERE / "reactions.json", config.get("reactions"))
         self.reactor = Reactor(self.facts, self.warn_low_health, self.report_fight, self.remark,
                                self.reaction_settings.changed(), story=self.game.in_story,
@@ -379,7 +392,8 @@ class Archie:
                                settling=lambda: self.progression.settling, sensitive=self.job_advice.sensitive,
                                talking=lambda: self.game.conversation() > 0, johnny=self.game.johnny, absorbed=lambda: self.johnny.busy(),
                                story_job=self.job_advice.story, flashback=self.game.flashback,
-                               other_vehicle=LastVehicle(HERE / "logs" / "last-vehicle.json", lambda: self.progression.playthrough[0]))
+                               is_new=self._is_new, remember=self._remember_once,
+                               fought=lambda fight: self.diary.fight(fight, self._place()))
         self.diary = Diary(HERE / "logs" / "diary.json", lambda: self.progression.playthrough)
         self.memories = Memories(memories, self.progression,
                                  (HERE / "lore" / "identity.txt").read_text(encoding="utf-8-sig").strip(),
@@ -641,6 +655,28 @@ class Archie:
         """The checklist follows the game's subtitles, before the game has reported them it follows Windows."""
         return self.german.on if self.german.reported else GERMAN
 
+    def _last_chance(self):
+        """Double Life has begun, but V still stands outside Judy's door and can turn back (m4mF saw it, 2027-01-01). Known at once,
+        from the open jobs: the next save may only come once V has gone in. Said once, and again if V comes back from an older save."""
+        from job_advice import LAST_DOOR
+        now = time.monotonic()
+        if now - self.door_looked < DOOR_EVERY_S:
+            return None
+        self.door_looked = now
+        current = self.job_advice.read() if self.checklist.mode != "off" or self.completionist.mode != "off" else None
+        if not current or not current[0]:
+            return None
+        job, victim = LAST_DOOR
+        if job not in {open_["id"] for open_ in current[0]}:
+            self.door_since = None
+            if job not in current[1]:
+                self.firsts.forget("door", victim)
+            return None
+        self.door_since = self.door_since or now
+        if victim in current[1] or now - self.door_since > DOOR_MAX_S or not self.firsts.new("door", victim):
+            return None
+        return victim
+
     def tell_lost(self):
         """The checklist has found a job V has lost for good, or is about to lose: he says so once, in the next quiet moment. Cut off, he says it again."""
         if self.lost:
@@ -648,17 +684,28 @@ class Archie:
             if generation == self.generation:
                 if self.occupied():
                     return
-                self.checklist.told(playthrough, jobs)
+                door = next((job.removeprefix("door:") for job in jobs if job.startswith("door:")), None)
+                if door:
+                    self.firsts.add("door", door)
+                    jobs = [f"soon:{door}"]  # the same, the checklist need not say it once more
+                if playthrough:
+                    self.checklist.told(playthrough, jobs)
             self.lost = None
         news = self.checklist.news
-        if (not news or self.player.volume <= 0 or self.occupied() or not (self.only_completionist() or self.progression.active)
+        if not self.door_victim:
+            self.door_victim = self._last_chance()
+        if (not (news or self.door_victim) or self.player.volume <= 0 or self.occupied() or not (self.only_completionist() or self.progression.active)
                 or not self.game.in_world() or not self.game.in_free_roam() or self.game.conversation() > 0
                 or self.facts.get("COMBAT_STATE").get("in_combat") is True or self.facts.get("MENU_STATE").get("is_menu") is True
                 or not self.only_completionist() and not self.reactor.peaceful(certain=False)):
             return
         from ncc.guard import LOST, SEVERAL, WHICH_SAVE, SHOWN
-        playthrough, jobs, clean = news
-        if isinstance(clean, str):  # not lost yet: the job that would close it
+        playthrough, jobs, clean = news or (None, {}, None)
+        door, self.door_victim, self.door_looked = self.door_victim, None, float("-inf")
+        if door:
+            from completionist import AT_THE_DOOR, DO
+            lines, jobs = [DO.format(job=self.job_advice.known[door]["title"]), AT_THE_DOOR], [f"door:{door}"]
+        elif isinstance(clean, str):  # not lost yet: the job that would close it
             from completionist import DO, DO_BEFORE
             lines = [DO.format(job=next(iter(jobs.values()))), DO_BEFORE.format(other=clean)]
         else:
@@ -1002,6 +1049,8 @@ class Archie:
         if kind == "JOB" and self.progression.active and not self.game.flashback():
             self.diary.job(event, self._place())
         self.reactor.observe(kind, event)
+        if kind == "SHARD_POPUP":
+            self.johnny.shard_opened()
         if kind == "SHARD_POPUP" and not self.game.flashback():
             self.next_shard()
 
@@ -1025,7 +1074,8 @@ class Archie:
         if self.occupied() or self.only_completionist():
             return False
         text, generation = fight_report(fight), self.generation
-        self.diary.fight(fight, self._place())
+        if fight.get("setting") == "race":
+            self.diary.fight(fight, self._place())
         self.cancel.clear()
         logging.info("A.R.C.H.I.E. (unprompted) | %s", text)
         self.history.append(("user", "[You reported this on your own after a fight or a takedown.]"))
@@ -1072,6 +1122,23 @@ class Archie:
         """The vehicle V sits in right now, or None."""
         return self.facts.vehicles.current if self.facts.vehicles else None
 
+    def _once_key(self, kind, subject):
+        """None: not worth a word. Of the vehicles only V's own are."""
+        from knowledge import vehicle_key
+        if kind != "vehicle":
+            return subject
+        return vehicle_key(subject) if subject and self.garage.label(subject) is not None else None
+
+    def _is_new(self, kind, subject):
+        return self.firsts.new(kind, self._once_key(kind, subject))
+
+    def _remember_once(self, kind, subject):
+        from knowledge import vehicle_key
+        self.firsts.add(kind, vehicle_key(subject) if kind == "vehicle" else subject)
+
+    def _vehicle_label(self, record):
+        return record and (self.garage.label(record) or self.facts.vehicles.names.get(record)) or None
+
     def _names_here(self):
         """The game's names of the place V is in and of the car V drove last."""
         names, cars = self._place().split(", "), self.facts.vehicles
@@ -1099,6 +1166,14 @@ class Archie:
             logging.info("A.R.C.H.I.E. has not awakened yet and does not summarise shards.")
             return
         parts = self._shard_talk()
+        if not parts and self.johnny.offers():  # the key is the answer to "just ask"
+            self.greeting.talked()
+            self._settle_announcement()
+            self.interrupt()
+            self.cancel.clear()
+            self._settle_announcement()
+            self.johnny.tell()
+            return
         current = next((part for part in reversed(parts) if part.begun.is_set()), None)
         if parts and (not current or current.whole):
             return  # the summary is on its way, or he is already reading
@@ -1193,7 +1268,7 @@ class Archie:
             try:
                 summary = clean_for_speech(self.german.split("".join(self._race(
                     self.german.note(shard_prompt(shard["title"], text[:SHARD_MAX_CHARS])), [], question, part.generation,
-                    max_tokens=self.german.max_tokens))))
+                    max_tokens=LONG_TOKENS))))
             finally:
                 filler_timer.cancel()
             if part.generation != self.generation:
@@ -1220,10 +1295,11 @@ class Archie:
         return True
 
     def _remark(self, kind, event, generation):
-        """One sentence about a game event. Late or interrupted remarks are dropped; a finished
+        """What he says about a game event: one sentence, or a few on evidence, a district or a vehicle. Late or interrupted remarks are dropped; a finished
         job and its evidence are always acknowledged: with a fixed line if the language model is
         not available, and later if the conversation comes first."""
         from persona import JOB_LINES
+        from text_tools import SentenceStream
         since, must = time.monotonic(), kind in JOB_LINES
         car = self._car() if kind == "vehicle" else None
         if kind == "vehicle" and not car:
@@ -1231,7 +1307,7 @@ class Archie:
             return
         self._busy(1)
         try:
-            limit = self.config["evidence_max_age_s" if kind == "evidence" else "remark_max_age_s"]
+            limit = self.config["evidence_max_age_s" if kind in ("evidence", "district", "vehicle") else "remark_max_age_s"]
             text, started = self._compose_remark(event, generation, limit, kind), time.perf_counter()
             if not text and must:
                 text = random.choice(JOB_LINES[kind])
@@ -1262,26 +1338,46 @@ class Archie:
         self.cancel.clear()  # still set if the last answer was stopped by key
         logging.info("A.R.C.H.I.E. (unprompted, %s) | %s", kind, text)
         self.remarks.append(text)
+        self.reactor.said_once(kind)
+        splitter = SentenceStream()
+        sentences = splitter.feed(text + " ") + splitter.flush()
         if must:
-            self.unheard = (text, kind, event, since)
+            self.unheard = (sentences[0], kind, event, since)
         self.history.append(("user", f"[Noticed by your sensors, not spoken by the operator] {event}"))
         self.history.append(("model", text))
         self.aside = (generation, kind)
-        self.sentences.put((generation, text, started))
+        for sentence in sentences:
+            self.sentences.put((generation, sentence, started))
+
+    def _remark_prompt(self, event, kind):
+        """(system, event, most tokens): one sentence, or more where there is more to say."""
+        from persona import EVENT_RULES, ONCE, ONCE_RULES, about, event_prompt, shard_prompt
+        from telemetry import district_path
+        from text_tools import plain_text
+        shard = self.game.last_shard if kind == "evidence" else None
+        text = plain_text(shard["text"]) if shard and not shard["crypted"] else ""
+        if len(text.split()) > SHORT_SHARD_WORDS:  # what it says, not just a remark on it (m4mF, 2027-01-02)
+            return shard_prompt(shard["title"], text[:SHARD_MAX_CHARS], asked=False), "The operator just read this evidence. Tell them what it says.", LONG_TOKENS
+        context, rules = about(kind, self.game.context_block()) if kind else self.game.context_block(), EVENT_RULES
+        if kind in ONCE:
+            rules = ONCE_RULES.format(**ONCE[kind])
+            context += (self.knowledge.for_entering(district_path(self.facts.get("CURRENT_DISTRICT"))) if kind == "district"
+                        else self.knowledge.for_ride(self._vehicle_label(self._car()) or "no name known"))
+        return (event_prompt(context + self.memories.for_remark(event) + self.progression.manner_note(), list(self.remarks), rules), event,
+                LONG_TOKENS if kind in ONCE else self.german.max_tokens)
 
     def _compose_remark(self, event, generation, limit, kind=None):
-        """The language model's sentence, or None."""
-        from persona import about, event_prompt
+        """What the language model makes of it, or None."""
         from text_tools import claims_shared_past, clean_for_speech
         started = time.perf_counter()
         logging.info("Event | %s", event)
         if not self.budget.allows_remark():
             return None
         try:
-            system = event_prompt((about(kind, self.game.context_block()) if kind else self.game.context_block()) + self.memories.for_remark(event) + self.progression.manner_note(), list(self.remarks))
-            system, more = self.german.note(system), self.german.max_tokens
+            system, event, more = self._remark_prompt(event, kind)
+            system = self.german.note(system)
             text = clean_for_speech(self.german.split("".join(self._race(system, [], f"EVENT: {event}", generation, True, limit, more))))
-            if claims_shared_past(text, event) and generation == self.generation:
+            if kind != "evidence" and claims_shared_past(text, event) and generation == self.generation:
                 logging.info("Comment rephrased, it claims a past they do not share: %s", text)
                 text = clean_for_speech(self.german.split("".join(self._race(
                     system, [], f'EVENT: {event}\nYour draft was "{text}" It claims an earlier visit or meeting that never '
@@ -1334,6 +1430,9 @@ class Archie:
                 self.announce_memory(asked=True)
             elif self._tell_whole(question):
                 return
+            elif self.johnny.asked(question):
+                self.johnny.tell(question)
+                return
             elif self.player.volume > 0 and self.memories.wonder_asked(question):
                 self._wonders_aloud(self.generation, self.memories.lines(WONDER), question=question)
                 return
@@ -1348,6 +1447,25 @@ class Archie:
         finally:
             self._busy(-1)
 
+    def _relic_line(self, question):
+        """His own word on one of the two shards about the Relic, if V asks about it, or None."""
+        from persona import CHATBOT_LINE, PROTOTYPE_LINE
+        if self._prototype_question(question):
+            self.prototype_said = True
+            return PROTOTYPE_LINE
+        if self._chatbot_question(question):
+            self.chatbot_said = True
+            return CHATBOT_LINE
+        return None
+
+    def _prototype_question(self, question):
+        if self.prototype_said or SUMMARY_REQUEST.search(question) or READ_REQUEST.search(question):
+            return False
+        shard = self.game.last_shard
+        if shard and not shard["crypted"] and PROTOTYPE_SHARD.search(shard["text"]):
+            return any(pattern.search(question) for pattern in (SHARD_WORD, PROTOTYPE, CRASHED))
+        return bool(PROTOTYPE.search(question) and CRASHED.search(question))
+
     def _chatbot_question(self, question):
         """Does V ask about the shard on the Relic? Not if it is to be summed up or read out."""
         if self.chatbot_said or SUMMARY_REQUEST.search(question) or READ_REQUEST.search(question):
@@ -1358,8 +1476,8 @@ class Archie:
         return bool(CHATBOT.search(question) and SHARD_WORD.search(question))
 
     def _produce_answer(self, question, spoken_language, asked_at, generation):
-        from persona import CHATBOT_LINE, system_prompt
-        from telemetry import clean
+        from persona import system_prompt
+        from telemetry import clean, district_path
         from text_tools import clean_for_speech
         splitter = None
         try:
@@ -1381,12 +1499,12 @@ class Archie:
                 self.history.append(("user", question))
                 self.history.append(("model", line))
                 return
-            if self._chatbot_question(question):
-                logging.info("A.R.C.H.I.E. (chatbot) | %s", CHATBOT_LINE)
-                self.chatbot_said = True
-                self.sentences.put((generation, CHATBOT_LINE, asked_at))
+            line = self._relic_line(question)
+            if line:
+                logging.info("A.R.C.H.I.E. (on the shard) | %s", line)
+                self.sentences.put((generation, line, asked_at))
                 self.history.append(("user", question))
-                self.history.append(("model", CHATBOT_LINE))
+                self.history.append(("model", line))
                 return
             if SUMMARY_REQUEST.search(question) and len(question.split()) <= 14:
                 self._shard_job(self._shard_part(self.game.last_shard, generation=generation), question, asked_at)
@@ -1397,8 +1515,17 @@ class Archie:
             filler_timer = threading.Timer(self.config["filler_after_s"], self._filler, (generation,))
             filler_timer.start()
             context = self.game.context_block() + self.memories.context(question) + self.server_scene.context(question) + self.book_scene.context(question) + self.johnny.context(question) + self.progression.missing_note() + self.progression.manner_note()
+            more = self.german.max_tokens
             if allows("garage"):
                 context += self.garage.context(question)
+            told = ""
+            if self.knowledge and allows("district"):
+                told += self.knowledge.places_context(question, district_path(self.facts.get("CURRENT_DISTRICT")))
+            if self.knowledge and allows("vehicle"):
+                cars = self.facts.vehicles
+                told += self.knowledge.vehicles_context(question, self._vehicle_label(cars.current or cars.last) if cars else None)
+            if told:
+                context, more = context + told, LONG_TOKENS
             if allows("situation") and self.game.in_world() and not self.facts.get("COMBAT_STATE").get("in_combat"):
                 context += self.job_advice.context(question, clean(self.facts.get("ACTIVE_QUEST").get("quest_title")),
                                                    mind_words=self.reactor.s["mind_words"] is not False)
@@ -1408,7 +1535,7 @@ class Archie:
             for attempt in (1, 2):
                 splitter, reply, spoken = self.german.stream(), [], False
                 try:
-                    for piece in self._race(system, history, question, generation, max_tokens=self.german.max_tokens):
+                    for piece in self._race(system, history, question, generation, max_tokens=more):
                         if generation != self.generation:
                             return
                         if not reply:
@@ -1502,7 +1629,7 @@ class Archie:
         launch()
         try:
             while running and time.perf_counter() - begun < limit:
-                if generation != self.generation:
+                if generation is not None and generation != self.generation:
                     return
                 spare = winner is None and launched < len(requests)
                 left = patience - (time.perf_counter() - begun)

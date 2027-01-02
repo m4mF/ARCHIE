@@ -6,7 +6,6 @@ added by a mod the best readable name is the name of the mod folder that defines
 the record, e.g. "Audi RSQ". The search runs once per car, in the background.
 """
 
-import json
 import logging
 from pathlib import Path
 import re
@@ -22,35 +21,6 @@ def readable(record):
     words = record.split(".")[-1].split("_")
     skip = re.compile(r"v|player|base|default|(sport|standard|utility|sportbike|exotic|muscle)\d*|\d+", re.I)
     return " ".join(w for w in words if w and not skip.fullmatch(w))
-
-
-class LastVehicle:
-    """The vehicle V drove last, per playthrough and beyond a restart: only another one is worth a remark (m4mF, 2026-12-28).
-
-    Call it with a record id: True if it is another vehicle than before. From then on it is the last one."""
-
-    def __init__(self, path, playthrough=lambda: ""):
-        self.path, self.playthrough = path, playthrough
-        try:
-            self.last = {str(name): str(key) for name, key in json.loads(path.read_text(encoding="utf-8")).items()}
-        except (OSError, ValueError, AttributeError):
-            self.last = {}
-
-    def __call__(self, record):
-        name = self.playthrough() or ""
-        key = "" if HASHED.search(record) else readable(record)  # some models have a second record, e.g. for a job
-        key = key or record
-        if self.last.get(name) == key:
-            return False
-        self.last[name] = key
-        try:
-            self.path.parent.mkdir(exist_ok=True)
-            part = self.path.with_suffix(".tmp")
-            part.write_text(json.dumps(self.last, ensure_ascii=False, indent=1), encoding="utf-8")
-            part.replace(self.path)
-        except OSError as error:
-            logging.warning("Vehicle | %s not saved: %s", self.path.name, error)  # remembered until the next restart
-        return True
 
 
 class VehicleNames:

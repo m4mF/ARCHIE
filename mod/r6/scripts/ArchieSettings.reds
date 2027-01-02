@@ -116,13 +116,16 @@ public class ArchieSettings extends ScriptableSystem {
   @runtimeProperty("ModSettings.mod", "A.R.C.H.I.E.")
   @runtimeProperty("ModSettings.category", "Archie-Menu-Comments")
   @runtimeProperty("ModSettings.category.order", "3")
-  @runtimeProperty("ModSettings.displayName", "Archie-Menu-City")
-  @runtimeProperty("ModSettings.description", "Archie-Menu-City-Info")
-  @runtimeProperty("ModSettings.displayValues.Off", "Archie-Menu-Off")
-  @runtimeProperty("ModSettings.displayValues.Rare", "Archie-Menu-Rare")
-  @runtimeProperty("ModSettings.displayValues.Normal", "Archie-Menu-Normal")
-  @runtimeProperty("ModSettings.displayValues.Always", "Archie-Menu-Always")
-  public let archie_level_city: ArchieLevel = ArchieLevel.Normal;
+  @runtimeProperty("ModSettings.displayName", "Archie-Menu-Districts")
+  @runtimeProperty("ModSettings.description", "Archie-Menu-Districts-Info")
+  public let archie_district: Bool = true;
+
+  @runtimeProperty("ModSettings.mod", "A.R.C.H.I.E.")
+  @runtimeProperty("ModSettings.category", "Archie-Menu-Comments")
+  @runtimeProperty("ModSettings.category.order", "3")
+  @runtimeProperty("ModSettings.displayName", "Archie-Menu-Vehicles")
+  @runtimeProperty("ModSettings.description", "Archie-Menu-Vehicles-Info")
+  public let archie_vehicle: Bool = true;
 
   @runtimeProperty("ModSettings.mod", "A.R.C.H.I.E.")
   @runtimeProperty("ModSettings.category", "Archie-Menu-Comments")

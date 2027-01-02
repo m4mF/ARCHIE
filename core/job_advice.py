@@ -37,9 +37,13 @@ COSTS = {
     "sq027_01_basilisk_convoy": ("mq001_scorpion",),  # With a Little Help from My Friends: I'll Fly Away
     "sq027_02_raffen_shiv_attack": ("mq001_scorpion",),   # Queen of the Highway: the same
     "q105_03_braindance_studio": ("mq006_rollercoaster",),  # Disasterpiece leads straight into the next one
+    "q105_04_judys": ("mq006_rollercoaster",),        # Double Life itself, as long as V has not gone in, see LAST_DOOR
 }
+# Double Life is open at once when Disasterpiece ends, but V still stands outside Judy's door and can drive to Pacifica first. Seen by
+# m4mF in the game, and in his events of 2027-01-01 (18:50:53 Double Life active, 18:51:48 free to go, 18:56 inside).
+LAST_DOOR = ("q105_04_judys", "mq006_rollercoaster")
 # Once the job on the left has begun, V cannot leave it any more and the one on the right is lost: no longer recommended.
-TOO_LATE = {"q105_04_judys": "mq006_rollercoaster", "q304_deal": "mq301_bomb"}
+TOO_LATE = {"q304_deal": "mq301_bomb"}
 FINAL = {"02_sickness", "q307_before_tomorrow"}      # the ends of the story: everything else first
 # Once begun they fail if V attends to something else for too long.
 URGENT = {"sq004_riders_on_the_storm", "sq021_sick_dreams", "mq010_barry"}
@@ -116,7 +120,7 @@ class JobAdvice:
 
     def rank(self, jobs, over):
         """(jobs to recommend, best first; ids of those that should wait)"""
-        gone = {TOO_LATE.get(job["id"]) for job in jobs}
+        gone = {TOO_LATE.get(job["id"]) for job in jobs} | ({LAST_DOOR[1]} if LAST_DOOR[0] in over else set())
         jobs, over = [job for job in jobs if job["id"] not in gone], over | gone
         endangered = {victim for victims in COSTS.values() for victim in victims}
         order = list(self.known)

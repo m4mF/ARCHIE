@@ -1,7 +1,8 @@
 """What A.R.C.H.I.E. makes of the conversations between V and Johnny.
 
 The game mod (johnny.lua) hands over a conversation when it is over, word for word, in the language of the game. He gives
-his thoughts once, when V is free again. They come from what was said and from nothing else: the core knows no list of
+his thoughts once. Of most conversations he only says that he has some, and tells them when V asks by voice or with the shard key
+(m4mF, 2027-01-01). Two he tells by himself: the first he ever hears, and the two talks around the visit in the motel. They come from what was said and from nothing else: the core knows no list of
 jobs or endings, so it cannot give anything away.
 "Voices Carry", how he learns to hear Johnny, is the first of them ("first" in the event, see voices.lua): he tells how he
 built his neural interface (persona.INTERFACE_LINES), and then what he thinks of the very conversation he built it from.
@@ -16,11 +17,17 @@ import time
 
 from persona import (FAMILIAR_LINES, INTERFACE_LINES, JOHNNY_ARASAKA, JOHNNY_ARASAKA_LINES, JOHNNY_BEFORE, JOHNNY_BRIDGE, JOHNNY_GERMAN,
                      JOHNNY_GLITCH, JOHNNY_GRAVE, JOHNNY_GRAVE_LINES, JOHNNY_LENGTH, JOHNNY_LINES, JOHNNY_MIKOSHI, JOHNNY_MOTEL, JOHNNY_ONE_OF_TWO, JOHNNY_ORIGIN,
+                     JOHNNY_OFFERED_FORM, JOHNNY_OFFERED_GERMAN, JOHNNY_OFFERED_RULES, JOHNNY_OFFERS,
                      JOHNNY_RULES, JOHNNY_SECOND_LENGTH, JOHNNY_TWICE)
 from telemetry import clean
 from text_tools import clean_for_speech
 
 WAIT_S = 600       # so long he keeps his thoughts for a moment in which V is free
+OFFER_S = 180      # so long after a conversation he may still say that he has thoughts on it. Asked, he tells them later as well
+ASK_S = 600        # so long the shard key, and a plain "tell me", are meant for them
+JUST_S = 30        # and so long a mere "yes, please"
+JOINS_S = 600      # a conversation he has not offered anything on yet belongs to the next one
+LEAST_WORDS = 60   # of a conversation that may be worth it. What is longer and still only banter, the language model recognises
 BREATH_S = 2       # he does not start the second Johnny is done
 LIMIT_S = 20       # for the language model
 PATIENCE_S = 9     # before the second model is asked as well: this one may think first
@@ -67,6 +74,18 @@ VISIT = ("[THE OPERATOR AND MR. LINDER ARE ALONE]", "[THE VISITOR IS THERE. She 
 FORM = re.compile(r"^\W*LINE\W*:\s*(?P<line>.*?)\s*(^\W*WORDS\W*:\s*(?P<words>.*?)\s*)?^\W*THOUGHTS\W*:\s*(?P<text>.+)", re.I | re.S | re.M)
 # Two conversations that belong together, with somebody else in between, see voices.lua
 HALVES = ("THE FIRST CONVERSATION, and what was said to the operator right after it:\n", "\n\nTHE SECOND CONVERSATION, a few minutes later:\n")
+OFFERED_FORM = re.compile(r"^\W*WEIGHT\W*:\W*(?P<weight>\w+).*?^\W*LINE\W*:\s*(?P<line>.*?)\s*^\W*THOUGHTS\W*:\s*(?P<text>.+)", re.I | re.S | re.M)
+LIGHT = re.compile(r"^\W*WEIGHT\W*:\W*LIGHT\b", re.I | re.M)
+LATER = "[A LITTLE LATER]"
+RETELLS = re.compile(r"^\W*(?:sir\W+)?(?:when |after |as )?you (?:just |once )?(?:said|asked|told|answered|spoke|mentioned|called|replied)\b", re.I)
+# V wants to hear them: names the thoughts or the conversation. Then what may mean them as well, and what only counts as an answer to the offer
+ASKS = re.compile(r"\b(?:deine?n?|your) (?:gedanken?|thoughts?)\b|\b(?:was|wie|what|how)\b.*\b(?:denk\w*|dacht\w*|h[aä]lts\w*|meins\w*|think|thought|make|made)\b"
+                  r".*\b(?:johnny|linder|silverhand|gespr[aä]ch\w*|unterhaltung|conversation)\b", re.I)
+TELLS = re.compile(r"^\W*(?:(?:archie|ja|yes|okay|ok|na|dann|also|well|so|gut|bitte|please|and|und)\W+)*(?:erz[aä]hl\w*|schie(?:ß|ss) los|leg los|lass (?:mal |sie |es )?h[oö]r\w*"
+                   r"|raus damit|ich h[oö]re(?: zu)?|sag(?:s| es)?(?: mir| schon| mal)*|was (?:denkst|dachtest|h[aä]ltst|meinst|sagst) du|was ist es|was sind sie"
+                   r"|tell me|go (?:ahead|on)|let(?:'s| us| me) hear\w*|i(?:'m| am) listening|what do you (?:think|make)|what is it|what are they|out with it|speak)"
+                   r"(?:\W+(?:mal|mir|doch|schon|es|sie|dazu|davon|dar[uü]ber|denn|bitte|archie|then|please|it|of|them|that|about))*\W*$", re.I)
+YES = re.compile(r"^\W*(?:ja|jo|jep|gern\w*|klar|sicher|bitte|okay|ok|yes|yeah|yep|sure|please|und|and|nur zu|unbedingt|mach)(?:\W+(?:bitte|gern\w*|doch|archie|please|klar))*\W*$", re.I)
 NO_LINE = re.compile(r"^\s*\[.*\]\s*$")  # "[Stand]" is something V does, not something V says
 ATTEMPTS, AGAIN_S = 3, 20  # for a grave one it is worth asking the language model again
 OPENING_S = 44     # about so long he tells of the interface before his thoughts begin
@@ -191,6 +210,8 @@ def quote_in_german(german, words, text):
 
 
 class JohnnyThoughts:
+    said_last = None  # the offer
+
     def __init__(self, archie):
         self.archie = archie
         self.lock = threading.Lock()
@@ -210,6 +231,8 @@ class JohnnyThoughts:
         self.thinking = False
         self.glitch = False      # the second of two conversations began with the Relic playing up
         self.joined = None       # the memory he tells along with it, an Announcement
+        self.ready = None        # the last conversation he has thoughts on, see _new_offer()
+        self.shard_at = float("-inf")
         self.earlier.clear()
 
     def reset(self):
@@ -245,7 +268,25 @@ class JohnnyThoughts:
                 self.glitch = event.get("glitch") is True
                 if before:
                     self.last = HALVES[0] + "\n".join(before) + HALVES[1] + self.last
-                self.due, self.until, self.not_before = (self.last, first, 0), time.monotonic() + WAIT_S, 0
+                if first or before:
+                    self.due, self.until, self.not_before, self.ready = (self.last, first, 0), time.monotonic() + WAIT_S, 0, None
+                else:
+                    self._new_offer(event.get("sure") is True)
+
+    def _new_offer(self, sure):
+        """Thoughts on this conversation are worth preparing. What he never came to offer belongs to it: nothing gets lost."""
+        now, before = time.monotonic(), self.ready
+        if before and not (before["offered"] or before["told"]) and before["text"] != "" and now - before["at"] < JOINS_S:
+            self.last = f"{before['talk']}\n{LATER}\n{self.last}"
+            sure = sure or before["grave"]
+            logging.info("Johnny | together with the one before it, on which nothing was said yet")
+        elif len(self.last.split()) < LEAST_WORDS:
+            logging.info("Johnny | too short a talk for thoughts on it")
+            self.ready = None
+            return
+        # text: None = not thought of yet, "" = only banter. offered: when. generation: of the offer, to see if it was cut off
+        self.ready = {"talk": self.last, "at": now, "text": None, "grave": bool(sure or MIKOSHI.search(self.last)), "tries": 0, "busy": False,
+                      "wait": 0, "offered": None, "generation": None, "told": False}
 
     def busy(self):
         """His thoughts are the next thing he says, or have only just been said. Other remarks wait for them."""
@@ -259,7 +300,7 @@ class JohnnyThoughts:
                 and bool(archie.answering or archie.player.busy() or not archie.sentences.empty()))
 
     def lingers(self):
-        return self.busy() or self.archie.progression.hears_johnny and time.monotonic() - self.spoke_at < AFTERWARDS_S
+        return self.busy() or self._may_offer(time.monotonic()) or self.archie.progression.hears_johnny and time.monotonic() - self.spoke_at < AFTERWARDS_S
 
     def _wanted(self):
         archie = self.archie
@@ -292,6 +333,7 @@ class JohnnyThoughts:
                 elif now > until:
                     self.opening = None
             if not self.due:
+                self._tick_offer(now)
                 # Also if he was cut off or is switched off: the memory then comes back the usual way.
                 if (self.held and not (self.thinking or self.opening or self.joined or archie.answering)
                         and archie.sentences.empty() and not archie.player.busy()):
@@ -367,19 +409,92 @@ class JohnnyThoughts:
             return JOHNNY_GRAVE
         return JOHNNY_GRAVE + JOHNNY_ARASAKA + (JOHNNY_MIKOSHI if mikoshi else "")
 
-    def _compose(self, talk, generation, grave, extra="", before=(), visitor=False):
-        """extra: more rules. before: what he is going to say first. visitor: see with_visitor()"""
+    # --- thoughts he only offers --------------------------------------------
+    def _may_offer(self, now):
+        ready = self.ready
+        return bool(ready and ready["text"] and not ready["offered"] and not ready["told"] and now - ready["at"] < OFFER_S)
+
+    def _tick_offer(self, now):
+        """Called with the lock held. First he thinks, in the background. Then he says that he has thoughts, in the first free moment."""
+        archie, ready = self.archie, self.ready
+        if not ready or ready["told"] or not archie.progression.hears_johnny or not self._wanted():
+            return
+        if ready["text"] is None and not ready["busy"] and ready["tries"] < ATTEMPTS and now >= ready["wait"]:
+            ready["busy"] = True
+            threading.Thread(target=self._prepare, args=(ready,), daemon=True).start()
+        if ready["offered"] and ready["generation"] != archie.generation and now - ready["offered"] < 6:
+            ready["offered"] = None  # cut off before V could have understood it
+        free = (self._may_offer(now) and not archie.server_scene.busy() and not archie.occupied() and archie.game.in_free_roam(at_home=True)
+                and archie.reactor.peaceful() and now - self.spoke_at > BREATH_S)
+        self.free_since = (self.free_since or now) if free else None
+        if not free or now - self.free_since < BREATH_S:
+            return
+        line = random.choice([line for line in JOHNNY_OFFERS if line != self.said_last])
+        self.said_last, ready["offered"], ready["generation"], self.free_since = line, now, archie.generation, None
+        logging.info("A.R.C.H.I.E. (has thoughts on Johnny) | %s", line)
+        archie.cancel.clear()
+        archie.reactor.spoke()
+        archie.history.append(("user", "[You overheard a conversation between the operator and Mr. Linder, and offered your thoughts on it.]"))
+        archie.history.append(("model", line))
+        archie.aside = (archie.generation, "offer")
+        for sentence in self._sentences(line):
+            archie.sentences.put((archie.generation, sentence, time.perf_counter()))
+
+    def _prepare(self, ready):
+        """The words are there before he offers them, so that he can answer at once."""
+        try:
+            text = self._compose(ready["talk"], None, ready["grave"], offered=True)
+        except Exception:  # noqa: BLE001 - another attempt
+            logging.exception("Johnny | no thoughts")
+            text = None
+        with self.lock:
+            ready["tries"] += 1
+            if text is None and ready["tries"] >= ATTEMPTS:
+                logging.info("Johnny | nothing came of it, so he offers nothing")
+            ready.update(text=text, busy=False, wait=time.monotonic() + AGAIN_S)
+
+    def shard_opened(self):
+        """From now on the shard key means that shard."""
+        self.shard_at = time.monotonic()
+
+    def _open(self, seconds):
+        """Has he offered his thoughts no longer ago than that, and V has not opened a shard since?"""
+        ready = self.ready
+        return bool(ready and ready["text"] and ready["offered"] and not ready["told"] and self.shard_at < ready["offered"]
+                    and time.monotonic() - ready["offered"] < seconds and self._wanted())
+
+    def offers(self):
+        """May the shard key be the answer to his offer?"""
+        return self._open(ASK_S)
+
+    def asked(self, question):
+        """Does V want to hear them now? If in doubt the language model gets them together with the question, see context()."""
+        ready = self.ready
+        if not ready or not ready["text"] or ready["told"] or not self.archie.progression.hears_johnny or len(question.split()) > 14:
+            return False
+        return bool(ASKS.search(question) or self._open(ASK_S) and TELLS.search(question) or self._open(JUST_S) and YES.search(question))
+
+    def tell(self, question=None):
+        ready = self.ready
+        ready["told"] = True
+        self._say(ready["text"], self.archie.generation, (ready["talk"], None, 0), ready["grave"],
+                  question or "Tell me your thoughts on my conversation with Mr. Linder.")
+
+    def _compose(self, talk, generation, grave, extra="", before=(), visitor=False, offered=False):
+        """extra: more rules. before: what he is going to say first. visitor: see with_visitor(). offered: thoughts V has to ask for,
+        then "" is an answer as well: only banter."""
         from persona import JOHNNY_FORM, event_prompt, johnny_examples
         archie = self.archie
         if not archie.budget.allows_remark():
             return None
         system = event_prompt(archie.game.context_block() + HEARS_NOTE + archie.progression.manner_note(), list(self.earlier),
-                              JOHNNY_RULES + ((JOHNNY_GRAVE if visitor else self._gravity(talk)) if grave else "") + extra
-                              + johnny_examples(grave, visitor) + (JOHNNY_BEFORE.format("\n".join(before)) if before else ""))
+                              (JOHNNY_OFFERED_RULES if offered else JOHNNY_RULES) + ((JOHNNY_GRAVE if visitor else self._gravity(talk)) if grave else "") + extra
+                              + johnny_examples(grave, visitor, offered) + (JOHNNY_BEFORE.format("\n".join(before)) if before else ""))
         german = archie.german
-        system = german.note(system + (JOHNNY_GERMAN if german.on else ""))
+        system = german.note(system + ((JOHNNY_OFFERED_GERMAN if offered else JOHNNY_GERMAN) if german.on else ""))
+        form_asked = JOHNNY_OFFERED_FORM if offered else JOHNNY_FORM
         asked = f"THE CONVERSATION YOU JUST HEARD:\n{talk}\n"
-        request, second_best, fewest, begun = asked + JOHNNY_FORM, None, 99, time.monotonic()
+        request, second_best, fewest, begun = asked + form_asked, None, 99, time.monotonic()
         for draft in range(DRAFTS):
             if draft and time.monotonic() - begun > DRAFTING_S:
                 break
@@ -389,12 +504,15 @@ class JohnnyThoughts:
             except Exception as error:  # noqa: BLE001 - then he keeps it short
                 logging.info("Johnny | no answer from the language model: %s", error)
                 break
-            form = FORM.search(answer)
-            line, text = (form["line"], form["text"]) if form else ("", re.sub(r"(?im)^\W*((LINE|WORDS)\W*:.*|THOUGHTS\W*:)", "", answer))
-            words, text = german.split(form["words"] or "") if form else "", german.split(text)
+            if offered and LIGHT.search(answer):
+                logging.info("Johnny | only banter, he keeps it to himself")
+                return ""
+            form = (OFFERED_FORM if offered else FORM).search(answer)
+            line, text = (form["line"], form["text"]) if form else ("", re.sub(r"(?im)^\W*((WEIGHT|LINE|WORDS)\W*:.*|THOUGHTS\W*:)", "", answer))
+            words, text = german.split(form["words"] or "") if form and not offered else "", german.split(text)
             if german.on:
                 line = re.sub(r"\s*\{[^{}]*\}", "", line)
-            text = clean_for_speech(aloud(words, text) if form else text)
+            text = clean_for_speech(aloud(words, text) if form and not offered else text)
             if german.on and words:
                 quote_in_german(german, words, text)
             size = len(text.split())
@@ -405,7 +523,11 @@ class JohnnyThoughts:
                        else "these are the words of an example" if self._borrowed(text) else None)
             if not problem:
                 problems = list(flaws(text, line, talk, " ".join(before), visitor))
-                if form and form["words"] is None:
+                if offered and RETELLS.search(text):
+                    problems.insert(0, "do not begin with what the operator said. Begin with the subject, so that it is clear what you are speaking of")
+                if offered and not re.search(r"\bLinder\b", text):
+                    problems.append("Mr. Linder is missing. Some time has passed, so name him")
+                if form and not offered and form["words"] is None:
                     problems.append("the part WORDS is missing")
                 if not problems:
                     logging.info("Johnny | what stayed with him: %s", line or "-")
@@ -415,34 +537,37 @@ class JohnnyThoughts:
                 problem = ". Also: ".join(problems[:3])
             logging.info("Johnny | thoughts rejected, %s: %s", problem, text)
             request = (f'{asked}\nYour last draft was: "{text}"\nIt will not do: {problem}. Write a new one in '
-                       f"{'45 to 75' if visitor else '30 to 60' if grave else '40 to 75'} words, and do not keep its wording.\n{JOHNNY_FORM}")
+                       f"{'45 to 75' if visitor else '30 to 60' if grave else '40 to 75'} words, and do not keep its wording.\n{form_asked}")
         return second_best
 
     @staticmethod
     def _borrowed(text):
-        from persona import JOHNNY_EXAMPLES, JOHNNY_LIGHT_EXAMPLE, JOHNNY_VISITOR_EXAMPLE
-        known = " ".join(right for _, _, right in (*JOHNNY_EXAMPLES, JOHNNY_LIGHT_EXAMPLE, JOHNNY_VISITOR_EXAMPLE))
+        from persona import JOHNNY_EXAMPLES, JOHNNY_OFFERED_EXAMPLES, JOHNNY_LIGHT_EXAMPLE, JOHNNY_VISITOR_EXAMPLE
+        known = " ".join(right for _, _, right in (*JOHNNY_EXAMPLES, *JOHNNY_OFFERED_EXAMPLES, JOHNNY_LIGHT_EXAMPLE, JOHNNY_VISITOR_EXAMPLE))
         return any(len(sentence.split()) > 4 and sentence in known for sentence in re.split(r"(?<=[.!?])\s+", text))
 
-    def _say(self, text, generation, due, grave):
+    @staticmethod
+    def _sentences(text):
         from text_tools import SentenceStream
+        splitter = SentenceStream()
+        return [*splitter.feed(text + " "), *splitter.flush()]
+
+    def _say(self, text, generation, due, grave, question=None):
+        """question: V asked for it"""
         archie = self.archie
-        parts = []  # text is a tuple if he speaks of two conversations
-        for part in (text if isinstance(text, tuple) else (text,)):
-            splitter = SentenceStream()
-            parts.append([*splitter.feed(part + " "), *splitter.flush()])
+        parts = [self._sentences(part) for part in (text if isinstance(text, tuple) else (text,))]  # a tuple: he speaks of two conversations
         text = " ".join(text) if isinstance(text, tuple) else text
         opening = INTERFACE_LINES[due[1]] if due[1] else ()
         said = " ".join([line for line in opening if isinstance(line, str)] + [text])
         logging.info("A.R.C.H.I.E. (thoughts on Johnny) | %s", said)
         archie.cancel.clear()
         archie.reactor.spoke()
-        archie.history.append(("user", "[You overheard a conversation between the operator and Mr. Linder and gave your thoughts on it.]"))
+        archie.history.append(("user", question or "[You overheard a conversation between the operator and Mr. Linder and gave your thoughts on it.]"))
         archie.history.append(("model", said))
         self.earlier.append(text)
         archie.aside = (generation, "johnny")
         now = time.monotonic()
-        memory = self._memory(due)
+        memory = None if question else self._memory(due)
         if memory:
             lines = [line for line in memory[1] if isinstance(line, str)]
             self.joined = archie.tells(memory[0], generation, lines)
@@ -450,7 +575,7 @@ class JohnnyThoughts:
         with self.lock:
             if opening:
                 self.opening = (due, generation, now + OPENING_S)
-            if grave:
+            if grave and not question:
                 self.rest_until = now + (OPENING_S if opening else 0) + (MEMORY_S if memory else 0) + (TWICE_S if len(parts) > 1 else 0) + GRAVE_REST_S
         if opening:
             archie.reactor.drop("job_done")  # "That concluded the assignment, Sir." has no place after this
@@ -469,6 +594,8 @@ class JohnnyThoughts:
                 archie.sentences.put((generation, line, time.perf_counter(), self.joined))
 
     def context(self, question):
-        if not self.archie.progression.hears_johnny or not ABOUT.search(question):
+        if not self.archie.progression.hears_johnny or not (self._open(ASK_S) or ABOUT.search(question)):
             return ""
-        return HEARS_NOTE + (f"\nThe last conversation between him and V that you heard:\n{self.last}" if self.last else "")
+        offer = ("\nYou have offered the operator your thoughts on it, and they have not heard them yet. Only if they ask for them now, say these, "
+                 f"word for word, however many sentences they are:\n{self.ready['text']}") if self._open(ASK_S) else ""
+        return HEARS_NOTE + offer + (f"\nThe last conversation between him and V that you heard:\n{self.last}" if self.last else "")
